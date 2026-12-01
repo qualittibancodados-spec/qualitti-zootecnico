@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#A3242A"><title>Zootécnico · Qualitti (nova versão)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Zootécnico no padrão do app: mesma base visual (Sora, coluna de app, seções, cartões suaves), azul trocado pelo vermelho Qualitti */
+:root{color-scheme:light dark;
+--navy:#A3242A;--g:#C8323A;--g2:#A3242A;--gl:light-dark(#fbecec,#3a1a1e);--tint:light-dark(#fbecec,#3a1a1e);
+--bg:light-dark(#ffffff,#0c0f18);--card:light-dark(#ffffff,#151a26);--soft:light-dark(#f4f5f9,#1d2331);
+--ink:light-dark(#1b1f2a,#eef0f6);--mut:light-dark(#6b7280,#9aa1b2);--line:light-dark(#e8eaf1,#283043);
+--red:light-dark(#b42318,#ff8a92);--green:light-dark(#2f8a46,#6fd28c);--amber:light-dark(#a3700f,#f3c06a);
+--p-div:light-dark(#eef7e6,#1d2a1a);--p-ess:light-dark(#fcefeb,#2d1f1c);--p-var:light-dark(#fbebf6,#2b1d27);--p-guard:light-dark(#fbf5e3,#2b2617);--p-rec:light-dark(#e8f4fa,#18262d);
+--sh:0 1px 2px #1b1f2a0a,0 4px 16px #a3242a0f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#A3242A}
+body{min-height:100vh;background:light-dark(#eef0f6,#080a10)}
+html,body{margin:0;color:var(--ink);font:14.5px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:110px}
+.top{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;box-shadow:0 -60px 0 0 var(--navy);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:15}
+.top .av{width:38px;height:38px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;display:grid;place-items:center;font-weight:600;font-size:13px}
+.top h1{margin:0;font-size:17px;font-weight:600;flex:1}
+.top small{display:block;font-size:12px;opacity:.75;font-weight:400}
+.ib{width:42px;height:42px;border:0;background:none;color:#fff;border-radius:12px;display:grid;place-items:center}
+.ib:hover{background:#ffffff1f}
+.pad{padding:14px 16px 0}
+.sec{background:var(--card);border-bottom:1px solid var(--line);padding:18px 16px}
+.sec h2{font-size:16px;font-weight:600;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lk{font-size:13px;color:var(--g);background:none;border:0;padding:6px 0;font-weight:600;display:inline-flex;align-items:center;gap:2px}
+.sep{display:none}
+.mpick{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:6px 6px 6px 14px;margin-bottom:14px}
+.mpick b{font-weight:600;text-transform:capitalize}.mpick small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.mpick .ar{display:flex;gap:4px}.mpick button{width:36px;height:36px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font-size:17px;box-shadow:var(--sh)}
+.lbl{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.lbl svg{width:16px;height:16px}
+.big{font-size:clamp(28px,8vw,34px);font-weight:700;color:var(--g);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.big small{font-size:.55em;font-weight:600;margin-right:4px}
+.mid{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--soft);border-radius:14px;padding:12px;display:grid;gap:2px}
+.box span{font-size:12px;color:var(--mut)}.box b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--green)}.dn{color:var(--red)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:9px;font-size:13px;min-height:40px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--g);font-weight:600;box-shadow:var(--sh)}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left}
+.tx:last-child{border-bottom:0}
+.ci{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ci svg{width:20px;height:20px}
+.ci .bd{position:absolute;right:-5px;bottom:-4px;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;border:2px solid var(--card);color:#fff}
+.ci .bd svg{width:10px;height:10px;stroke-width:2.6}
+.tx .t{flex:1}.tx .t b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .t span{font-size:12px;color:var(--mut)}
+.tx .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;text-align:right}
+.tx .v small{display:block;font-weight:400;font-size:11.5px;color:var(--mut)}
+.badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.b-fech{background:light-dark(#fbefc9,#3a2f12);color:var(--amber)}.b-ab{background:var(--tint);color:var(--g)}.b-fut{background:var(--soft);color:var(--mut)}
+.qa{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.qa button{flex:0 0 112px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;text-align:left;display:grid;gap:10px;font-size:13px;min-height:92px;position:relative}
+.qa svg{color:var(--g)}
+.qa .nv{position:absolute;top:8px;right:8px;font-size:10px;background:#2f8a46;color:#fff;border-radius:99px;padding:1px 7px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:0;border-radius:16px;padding:14px;text-align:left;display:grid;gap:6px;min-height:118px;align-content:space-between;color:var(--ink)}
+.tile .tp{display:flex;justify-content:space-between;align-items:flex-start}
+.tile .ic{width:34px;height:34px;border-radius:10px;background:#ffffffaa;display:grid;place-items:center}
+.tile .ic svg{width:18px;height:18px}
+.tile .pc{font-size:22px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}.tile .pc small{font-size:12px}
+.tile .nm{font-size:13px;color:var(--mut)}.tile .vl{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile.all{background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:600;align-content:center}
+.prog{height:7px;border-radius:9px;background:var(--tint);overflow:hidden;position:relative}
+.prog i{display:block;height:100%;border-radius:9px;background:var(--g)}
+.prog i.r{background:var(--red)}.prog i.a{background:var(--amber)}
+.row{display:grid;gap:6px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .tp{display:flex;justify-content:space-between;gap:8px;font-size:14px;align-items:center}
+.row .tp span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mut{color:var(--mut)}.sm{font-size:12.5px}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-ok{background:light-dark(#e6f4ea,#173021);color:var(--green)}.t-r{background:light-dark(#fde9ea,#3a1a1e);color:var(--red)}.t-a{background:light-dark(#fbefc9,#3a2f12);color:var(--amber)}
+.donut{display:grid;place-items:center;margin:6px 0 16px}
+.donut .d{position:relative;width:200px;height:200px}
+.donut svg{width:200px;height:200px;transform:rotate(-90deg)}
+.donut .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .c b{font-size:21px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}.donut .c span{font-size:12px;color:var(--mut)}
+.lg{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:4px 0}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.lg span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--soft);border-radius:14px;padding:12px}
+.k span{font-size:12px;color:var(--mut)}.k b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
+.cardv{border-radius:14px;width:150px;aspect-ratio:1.6;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;flex:none;font-size:12px}
+.cardv b{font-size:12px;letter-spacing:.06em;font-weight:700}
+.prb{position:absolute;top:-8px;right:-8px;background:#fff;color:var(--g);font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;box-shadow:0 2px 8px #0002;border:1px solid var(--line)}
+.bks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bks button{border:2px solid transparent;border-radius:10px;aspect-ratio:1.6;color:#fff;font-weight:700;font-size:12px;padding:6px;display:flex;align-items:flex-start}.bks button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.spin svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.fat{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card);width:100%;text-align:left}
+.fat.fe{background:light-dark(#fdf7e6,#2a2413);border-color:light-dark(#f3e1a8,#4a3d18)}.fat.ab{border-color:var(--g);background:light-dark(#fef7f7,#2a1517)}
+.fat .m{font-weight:600;text-transform:capitalize}.fat.fe .m{color:var(--amber)}.fat.ab .m{color:var(--g)}
+.fat .r{text-align:right;display:grid;gap:4px;justify-items:end}.fat .r b{font-variant-numeric:tabular-nums}
+.stack3{display:flex;height:8px;border-radius:9px;overflow:hidden;background:var(--soft);margin-top:8px}
+.fig{position:relative;height:210px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.months{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 2px}
+.months button{flex:none;border:0;background:none;color:var(--mut);font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:9px;text-transform:uppercase;min-height:36px}
+.months button[aria-pressed=true]{background:var(--navy);color:#fff}
+.mrow{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}.mrow .m{font-weight:600;text-transform:capitalize;font-size:13.5px}
+.bars{display:grid;gap:3px}.bars div{height:7px;border-radius:9px}
+.brk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px;margin-top:10px}
+.brk span:nth-child(odd){color:var(--mut)}.brk span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:13.5px}
+.sub b{color:var(--g);font-weight:700;margin-right:8px;font-variant-numeric:tabular-nums}
+.sub span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr) 96px;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20;align-items:center}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:6px 0;min-height:52px;border-radius:12px}
+.nav button[aria-current=page]{color:var(--g);background:var(--tint);font-weight:600}
+.nav .add{background:var(--g);color:#fff;min-height:48px;border-radius:12px;flex-direction:row;justify-content:center}
+.nav .add svg{width:24px;height:24px}
+.fab{display:none}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.menu .mt{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;text-align:center;min-height:96px}
+.menu .mt svg{color:var(--g);width:24px;height:24px}
+.set{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left}
+.set .t{flex:1}.set .t b{display:block;font-weight:500}.set .t span{font-size:12.5px;color:var(--mut)}
+.fld{display:grid;gap:4px;font-size:12.5px;color:var(--mut)}
+.in{border:1px solid var(--line);background:var(--card);min-height:46px;font-size:16px;padding:8px 12px;width:100%;color:var(--ink);border-radius:12px}
+.in:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px var(--tint)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.g2>*{min-width:0}
+input.in[type=date],input.in[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;text-align:left;line-height:28px;height:46px}
+input.in::-webkit-date-and-time-value{text-align:left}
+select.in{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;text-overflow:ellipsis}
+.scope{display:grid;gap:6px}.scope .seg button{font-size:12px}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:600;background:var(--g);color:#fff;font-size:15px;width:100%}
+.btn.gh{background:var(--soft);color:var(--ink)}.btn.dg{background:transparent;color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--g);height:28px}
+.sl{display:grid;gap:2px;margin:10px 0}.sl label{display:flex;justify-content:space-between;font-size:14px}.sl label b{font-weight:600;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2.5px solid var(--g);outline-offset:2px}
+.bg{position:fixed;inset:0;background:#0b1020aa;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.bg[hidden]{display:none}
+.sheet{background:var(--card);width:min(560px,100%);max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+.sheet .sh{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:6px;position:sticky;top:0;z-index:2}
+.sheet .sh .ib{color:var(--ink)}.sheet .sh .ib:hover{background:var(--soft)}
+.sheet .sh b{text-align:center;font-weight:600}
+.sheet .bd{padding:14px 16px;display:grid;gap:14px}
+.money{padding:20px 16px 6px;text-align:center}
+.money input{border:0;background:transparent;color:var(--g);text-align:center;font-size:38px;font-weight:700;width:100%;outline:0}
+.money input::placeholder{color:var(--line)}
+.money span{font-size:12.5px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;font-size:13px;min-height:36px;display:flex;align-items:center;gap:6px}
+.chips button i{width:9px;height:9px;border-radius:50%}
+.chips button[aria-pressed=true]{background:var(--tint);border-color:var(--g);color:var(--g);font-weight:600}
+.prev{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.err{color:var(--red);font-size:13px;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:10px 10px 10px 14px;display:flex;gap:12px;align-items:center;z-index:50;font-size:13.5px;max-width:92vw}
+.toast button{background:#ffffff22;border:0;color:#fff;font-weight:600;padding:6px 10px;border-radius:8px}
+.toast[hidden]{display:none}
+.empty{text-align:center;color:var(--mut);padding:26px 12px}
+.note{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 16px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.note button{border:0;background:none;color:var(--g);font-weight:700;padding:4px}
+.hero{padding:0}.hero[style]{background:var(--card);border:1px solid var(--line);color:var(--ink);margin:14px 16px 0!important;border-radius:16px!important;padding:16px!important}
+.hero .lbl{color:var(--mut)}.hero .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hero .chip{background:var(--soft);border-radius:99px;padding:5px 11px;font-size:12.5px}
+.search{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.search label{flex:1;display:flex;align-items:center;border:0;background:var(--soft);border-radius:12px;padding:0 12px}
+.search input{border:0;background:transparent;min-height:46px;flex:1;font-size:16px;outline:0}
+.search svg{color:var(--mut)}
+.dhead{font-size:12.5px;font-weight:600;color:var(--mut);padding:14px 0 2px;text-transform:capitalize}
+.monthbar{display:flex;align-items:center;justify-content:space-between;padding:6px 0 10px}
+.monthbar b{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px;text-transform:capitalize}
+.monthbar b svg{color:var(--g)}
+.mb{width:38px;height:38px;border-radius:10px;border:0;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+.ccs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:12px/1.4 ui-monospace,Consolas,monospace;padding:10px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{font-weight:600;color:var(--mut);text-align:right;padding:6px;white-space:nowrap}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+td{padding:6px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}td.o{color:var(--red);font-weight:600}
+details summary{cursor:pointer;color:var(--g);font-weight:600;padding:6px 0}
+@media(prefers-reduced-motion:reduce){.spin svg{animation:none}}
+.lock{position:fixed;inset:0;z-index:70;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center}
+.lock[hidden]{display:none}.lock .btn{background:#fff;color:var(--navy);max-width:280px}
+.cald{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.cald span{line-height:34px;border-radius:10px}.cald .hd{color:var(--mut);font-size:12px}
+.cald .has{color:#fff;font-weight:600}.cald .td{outline:1.5px solid var(--g)}.cald .pg{opacity:.4}
+.tg{width:50px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none;padding:0}
+.tg::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px #0003}
+.tg[aria-pressed=true]{background:var(--g)}.tg[aria-pressed=true]::after{left:23px}
+.ring{position:relative;width:170px;height:170px;margin:4px auto 10px}.ring svg{width:170px;height:170px;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font-size:38px;font-weight:700;line-height:1}.ring span{font-size:12.5px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .5s}.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px)}}}
+.login{position:fixed;inset:0;z-index:60;background:var(--navy);display:grid;place-items:center;padding:20px}
+.login[hidden]{display:none}
+.lbox{background:var(--card);border-radius:20px;padding:24px 20px;width:min(400px,100%);display:grid;gap:12px}
+.lbox h1{margin:4px 0 0;font-size:20px}.lbox p{margin:0}
+.lic{width:56px;height:56px;border-radius:16px;background:var(--g);display:grid;place-items:center}
+.top button.av{padding:0;color:#fff;cursor:pointer;overflow:hidden;font:inherit;font-weight:600;font-size:13px}.av img{width:100%;height:100%;object-fit:cover;display:block}
+.months button{font-family:inherit}.nav .add{font-size:0}.btn:disabled{cursor:default}
+ .big{color:var(--ink)}.big.dn{color:var(--red)}
+.gbox{background:var(--soft);border-radius:14px;padding:4px 10px}.gbox .tx{border-bottom-color:light-dark(#e3e6ee,#283043)}
+.gbox.tbl{padding:2px 4px}.gbox th:first-child,.gbox td:first-child{background:var(--soft);z-index:1}.gbox th{padding:11px 9px 9px;font-size:11.5px}
+.gbox td{padding:10px 9px;border-top:1px solid light-dark(#e3e6ee,#283043)}.gbox tr[data-lote]{cursor:pointer}
+.gbox tr.gt td,.gbox tr.gt td:first-child{font-weight:600;color:var(--ink);background:light-dark(#e9ecf3,#20263a)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.pos{display:inline-grid;place-items:center;min-width:26px;height:22px;border-radius:7px;background:light-dark(#e4e7ee,#283043);font-size:11px;margin-right:8px;color:var(--mut);font-weight:600}.pos.p1{background:var(--tint);color:var(--g)}
+.grp{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--soft);border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:8px;text-align:left;color:var(--ink)}
+.grp .t{flex:1}.grp .t b{display:block;font-weight:600;font-size:14px}.grp .t>span{font-size:12px;color:var(--mut)}
+.grp .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:14px;white-space:nowrap}.grp .v small{display:block;font-weight:400;font-size:11.5px;color:var(--mut)}
+.grp .cv{color:var(--mut);display:inline-flex;transition:transform .2s}.grp .cv svg{width:18px;height:18px}.grp[aria-expanded=true]{background:var(--tint)}
+.gin{margin:-2px 0 10px 12px;padding-left:10px;border-left:2px solid var(--tint)}.am{color:var(--amber)}.prog i.g{background:var(--green)}
+.figw{position:relative;padding-top:34px}.fx{position:absolute;right:0;top:0;z-index:2;width:30px;height:30px;border-radius:9px;border:0;background:var(--soft);color:var(--mut);display:grid;place-items:center;padding:0}.fx svg{width:15px;height:15px}
+.seg.sc{overflow-x:auto;scrollbar-width:none}.seg.sc::-webkit-scrollbar{display:none}.seg.sc button{flex:0 0 auto;padding:9px 14px}
+.legend{margin-top:8px}
+.top h1{min-width:0}.top h1 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dotb{position:absolute;top:6px;right:5px;min-width:16px;height:16px;border-radius:9px;background:#fff;color:var(--navy);font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0;align-items:center}.fchips button:not(.lk){border:1px solid var(--g);background:var(--tint);color:var(--g);border-radius:99px;padding:5px 8px 5px 11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}.fchips svg{width:13px;height:13px}
+.gbox td.b{font-weight:700;color:var(--ink)}.gbox td.o{color:var(--red)!important;font-weight:600}.gbox td.up{color:var(--green)!important}
+.login .lbox .brand{display:flex;align-items:center;gap:12px}.login .lbox .brand img{height:38px}.login .lbox .brand span{font-weight:700;color:var(--navy);font-size:15px}
+.lbox .in{font-size:16px}.lnote{font-size:12px;color:var(--mut);text-align:center;margin:4px 0 0}
+@media print{.nav,.top .ib,.fx,.toast{display:none!important}.top{position:static;box-shadow:none}.shell{padding-bottom:0}}.nav .add[aria-current=page]{background:var(--g2);color:#fff}.search .mb svg{width:20px;height:20px}
+.seg .ic{width:16px;height:16px;margin-right:5px;vertical-align:-3px}
+.mx th,.mx td{text-align:center;padding:8px 7px;font-size:12px}.mx th:first-child,.mx td:first-child{text-align:left}.mx td:nth-child(2),.mx th:nth-child(2){color:var(--mut)}
+.mxl td:nth-child(2),.mxl th:nth-child(2){color:inherit}.mx td.h1{background:light-dark(#fdebdc,#3a2a1a)}.mx td.h2{background:light-dark(#f8c9a6,#5a341a)}.mx td.h3{background:light-dark(#ee9a6c,#7a3a1a);color:light-dark(#5a1d06,#fff);font-weight:600}
+.legend i.h1{background:#fdebdc}.legend i.h2{background:#f8c9a6}.legend i.h3{background:#ee9a6c}
+.mp td small.dd{display:block;font-size:10px;font-weight:500}.mp td.up{color:var(--green)}.mp td{line-height:1.25}
+.gbox tr.gh td{font-weight:600;color:var(--ink);font-size:12.5px;padding-top:12px;background:var(--soft);position:static}.donut .c b{font-size:16px;color:var(--ink)}.donut .c span{font-size:11.5px;max-width:110px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.5h11L21 7H6"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="M3 16v-4l2.2-5h13.6L21 12v4zM7 16v2.5M17 16v2.5M3 12h18"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/></symbol>
+<symbol id="health" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-2 0-3 2.2-3 5.5S15 13 17 13v8"/></symbol>
+<symbol id="fun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1-3-5-4-5-1.5S10 8 12 8zm0 0c1-3 5-4 5-1.5S14 8 12 8z"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M2.5 12.5 21 5l-6.5 16-3-6.5z"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="piggy" viewBox="0 0 24 24"><path d="M5 11a7 6 0 0 1 13-2.5h2v4l-2 1V17h-3v-2h-4v2H8v-2.5A5.5 5.5 0 0 1 5 11zM2.5 10.5c1 0 2.5.5 2.5 1.5M15 10h.01"/></symbol>
+<symbol id="bank" viewBox="0 0 24 24"><path d="M3 21h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M12 3l9 5H3z"/></symbol>
+<symbol id="cash" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c0-1.3-1.3-2.3-3-2.3s-3 1-3 2.2c0 2.9 6 1.7 6 4.6 0 1.3-1.3 2.3-3 2.3s-3-1-3-2.3M12 5.6v1.6M12 16.8v1.6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="pie" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 7.5 7 4l3.5 3.5M17 20V4M13.5 16.5 17 20l3.5-3.5"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="upi" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="dni" viewBox="0 0 24 24"><path d="m3 7 6 6 4-4 8 8M15 17h6v-6"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.6 4.8-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1zM4 7l11-3v3M16 13h.01"/></symbol>
+</svg>
+<symbol id="egg" viewBox="0 0 24 24"><path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/></symbol>
+<symbol id="scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="pulso" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="barras" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7.5 16v-5M12 16V7M16.5 16v-8"/></symbol>
+<symbol id="escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="balanca" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+<symbol id="alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="menu3" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="galpao" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11"/><path d="M3 21h18M8 21v-7h8v7M8 17.5h8"/></symbol>
+<symbol id="pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="prancheta" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+<symbol id="pacote" viewBox="0 0 24 24"><path d="m21 7.5-9-5-9 5 9 5z"/><path d="M3 7.5v9l9 5 9-5v-9M12 12.5v9M7.5 5l9 5"/></symbol>
+<symbol id="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="ajustes" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="tabela" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9.5 9.5V20"/></symbol>
+<symbol id="lista" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="grade2" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9 3.5v17M14.5 3.5v17"/></symbol>
+<symbol id="ampliar" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+<symbol id="filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+<symbol id="cadeado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+</svg>
+<div class="shell" id="view"></div>
+<nav class="nav" aria-label="Navegação">
+ <button data-go="inicio"><svg class="i"><use href="#home"/></svg>Início</button>
+ <button data-go="lotes"><svg class="i"><use href="#pulso"/></svg>Mortalidade</button>
+ <button data-go="resultado"><svg class="i"><use href="#barras"/></svg>Resultado</button>
+ <button data-go="condenas"><svg class="i"><use href="#escudo"/></svg>Condenas</button>
+ <button class="add" data-go="menu" aria-label="Todos os módulos"><svg class="i"><use href="#menu3"/></svg></button>
+</nav>
+<div class="bg" id="bg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="login" id="login" hidden><form class="lbox" id="lgf" novalidate>
+ <div class="brand"><img src="logo.png" alt="Qualitti"><span>Zootécnico</span></div>
+ <h1>Entrar no painel</h1><p class="mut sm">Produção das granjas Qualitti: mortalidade, pesos, resultado e mais.</p>
+ <label class="fld">E-mail<input class="in" type="email" id="lg_e" autocomplete="email" inputmode="email" placeholder="nome@qualitti.com.br"></label>
+ <label class="fld">Senha<input class="in" type="password" id="lg_p" autocomplete="current-password" placeholder="mínimo 6 caracteres"></label>
+ <p class="err" id="lg_err" hidden></p><p class="prev" id="lg_ok" hidden></p>
+ <button class="btn" id="lg_in">Entrar</button>
+ <button class="btn gh" type="button" id="lg_up">Criar conta</button>
+ <button class="lk" type="button" id="lg_fg" style="justify-self:center">Esqueci minha senha</button>
+ <p class="lnote">Só e-mails autorizados pelo administrador conseguem criar conta.</p>
+</form></div>
+<div class="lock" id="espera" hidden><div class="lic" style="background:#ffffff22"><svg class="i" style="width:30px;height:30px;color:#fff"><use href="#relogio"/></svg></div>
+ <b style="font-size:19px" id="esp_t">Aguarde</b><span id="esp_m" style="opacity:.88;font-size:13.5px;max-width:320px;line-height:1.5"></span>
+ <div style="background:#ffffff1a;border-radius:14px;padding:12px 16px;font-size:12.5px;line-height:1.5;margin-top:8px"><b>Luiz Fernando</b> · Analista de Dados<br>avicultura05@qualitti.com.br</div>
+ <button class="btn" id="esp_conf" hidden style="background:#fff;color:var(--navy);max-width:280px;margin-top:10px">Já confirmei</button>
+ <button class="lk" id="esp_reenv" hidden style="color:#fff">Reenviar e-mail</button>
+ <button class="lk" id="esp_sair" style="color:#ffffffcc">Sair</button></div>
+<div class="lock" id="carga" hidden><div class="lic" style="background:#ffffff22"><svg class="i" style="width:30px;height:30px;color:#fff"><use href="#pulso"/></svg></div><b style="font-size:18px">Zootécnico</b><span id="carga_t" style="opacity:.85;font-size:13.5px">Carregando…</span></div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="tundo" hidden>OK</button></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>window.__STD={"M": {"36": [178, 480, 990, 1668, 2534, 3164], "37": [180, 484, 998, 1679, 2543, 3176], "38": [183, 488, 1005, 1689, 2552, 3187], "39": [185, 493, 1013, 1700, 2560, 3199], "40": [188, 497, 1021, 1710, 2570, 3211], "41": [190, 502, 1028, 1720, 2578, 3223], "42": [192, 506, 1036, 1731, 2587, 3234], "43": [194, 510, 1043, 1741, 2597, 3247], "44": [196, 515, 1051, 1752, 2605, 3259], "45": [198, 519, 1059, 1762, 2615, 3270], "46": [201, 523, 1066, 1772, 2623, 3282], "47": [203, 527, 1073, 1783, 2632, 3294], "48": [205, 532, 1081, 1792, 2641, 3306], "49": [207, 537, 1089, 1803, 2650, 3317], "50": [209, 541, 1096, 1813, 2660, 3329]}, "F": {"36": [175, 462, 923, 1528, 2268, 2781], "37": [177, 466, 930, 1537, 2276, 2791], "38": [179, 470, 937, 1546, 2284, 2802], "39": [181, 474, 945, 1556, 2292, 2812], "40": [184, 478, 951, 1566, 2301, 2822], "41": [186, 483, 958, 1575, 2308, 2833], "42": [188, 487, 966, 1585, 2316, 2843], "43": [190, 491, 973, 1594, 2325, 2854], "44": [192, 496, 979, 1604, 2332, 2864], "45": [194, 500, 987, 1613, 2341, 2875], "46": [197, 504, 994, 1623, 2348, 2885], "47": [199, 508, 1000, 1632, 2356, 2895], "48": [201, 513, 1007, 1641, 2365, 2906], "49": [203, 517, 1015, 1650, 2372, 2916], "50": [205, 521, 1022, 1660, 2381, 2926]}, "X": {"36": [176, 468, 960, 1601, 2370, 2968], "37": [178, 473, 967, 1611, 2379, 2979], "38": [180, 477, 974, 1621, 2387, 2990], "39": [182, 481, 982, 1631, 2395, 3001], "40": [185, 485, 989, 1641, 2404, 3012], "41": [187, 490, 996, 1651, 2412, 3023], "42": [189, 494, 1004, 1661, 2420, 3034], "43": [191, 498, 1011, 1671, 2429, 3046], "44": [193, 503, 1018, 1681, 2437, 3057], "45": [195, 507, 1026, 1691, 2446, 3068], "46": [198, 511, 1033, 1701, 2454, 3079], "47": [200, 515, 1040, 1711, 2462, 3090], "48": [202, 520, 1047, 1720, 2471, 3101], "49": [204, 524, 1055, 1730, 2479, 3112], "50": [206, 528, 1062, 1740, 2488, 3123]}};</script>
+<script type="text/plain" id="appcode">
+{
+const D=window.__D;
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fP=(v,d=2)=>v==null||!isFinite(v)?'–':(v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const n0=v=>v==null?'–':Math.round(v).toLocaleString('pt-BR');
+const nd=(v,d=1)=>v==null||!isFinite(v)?'–':(+v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=(n,cls='i')=>`<svg class="${cls}"><use href="#${n}"/></svg>`;
+const $=id=>document.getElementById(id);
+const num=v=>parseFloat(String(v).replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));
+const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const pond=(a,f,w=x=>x.aves)=>{let s=0,p=0;a.forEach(x=>{const v=f(x),k=+w(x)||0;if(v!=null&&isFinite(v)&&k){s+=v*k;p+=k}});return p?s/p:null};
+const grp=(a,f)=>{const o={};a.forEach(x=>{const k=f(x);if(k==null||k==='')return;(o[k]=o[k]||[]).push(x)});return o};
+const dBR=s=>{const[y,m,d]=s.split('-');return d+'/'+m+'/'+y.slice(2)};
+const ST={ok:['Normal','t-ok','var(--p-div)','var(--green)'],atencao:['Atenção','t-a','var(--p-guard)','var(--amber)'],alto:['Acima','t-r','light-dark(#fde9ea,#3a1a1e)','var(--red)']};
+const AT=new Date(D.atualizado),ATT='Atualizado '+AT.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+AT.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+let A=D.abertos,F=D.fech,C=D.cond,U=D.unif,FPS=D.fpeso;const A0=A,F0=F,C0=C,U0=U;
+D.fpeso.forEach(x=>x.sexo={M:'Machos',F:'Fêmeas',X:'Mistos'}[x.sx]);const FPS0=D.fpeso;
+const FD={lotes:[['nuc','Núcleo'],['sexo','Sexo'],['inc','Incubatório']],pesos:[['nuc','Núcleo'],['sexo','Sexo'],['inc','Incubatório']],resultado:[['nuc','Núcleo'],['rod','Rodada'],['sexo','Sexo'],['lin','Linhagem'],['inc','Incubatório'],['nut','Nutrição'],['tec','Técnico']],condenas:[['nuc','Núcleo'],['inc','Incubatório'],['rod','Rodada']],unif:[['nuc','Núcleo'],['inc','Incubatório'],['rod','Rodada']]};
+const FIL={};const fOk=(m,x)=>{const f=FIL[m];return !f||Object.entries(f).every(([k,vs])=>!vs.length||(x[k]!==undefined&&vs.includes(String(x[k]))))};
+function applyFil(m){const ok=x=>fOk(m,x);A=m?A0.filter(ok):A0;F=m?F0.filter(ok):F0;C=m?C0.filter(ok):C0;U=m?U0.filter(ok):U0;FPS=m?FPS0.filter(ok):FPS0}
+const nFil=m=>Object.values(FIL[m]||{}).reduce((s,v)=>s+v.length,0);
+const MK='qz-metas',META0={fp:400,ca:1.62,mort:5.5,cond:2.0,unif:80,solar:80,calo:15,peso:95};let META={...META0};try{Object.assign(META,JSON.parse(localStorage.getItem(MK))||{})}catch(e){}
+const ANOS=[...new Set(F.map(x=>x.ano))].sort();
+const SXK={Machos:'M','Fêmeas':'F',Mistos:'X'},SXN={M:'Machos',F:'Fêmeas',X:'Misto'},IDD=[7,14,21,28,35,42];
+const stdRow=(sx,ch)=>(D.std[sx]||D.std.X)[String(Math.max(36,Math.min(50,Math.round(ch||43))))];
+const stdAt=(sx,ch,i)=>{if(i==null)return null;const r=stdRow(sx,ch),c=ch||43;if(i<=7)return Math.round(c+(r[0]-c)*i/7);if(i>=42)return r[5];const k=Math.floor(i/7)-1;return Math.round(r[k]+(r[k+1]-r[k])*(i-IDD[k])/7)};
+A.forEach(a=>{a.sx=SXK[a.sexo]||'X';a.pesoRef=a.pesoIdade!=null?stdAt(a.sx,a.cheg,a.pesoIdade):null});
+const chegTxt=a=>a.cheg?nd(a.cheg,0)+' g':'43 g (estimado)';
+/* ---------- perfil (foto e nome) ---------- */
+const PK='qz-perfil'+(window.__D&&window.__D.uid?'-'+window.__D.uid:'');let PF={};try{PF=JSON.parse(localStorage.getItem(PK))||{}}catch(e){}
+const EMAIL=D.email||'avicultura05@qualitti.com.br',REAL=!!D.real;
+const PVM=()=>REAL?'Versão em teste: para lançar ou salvar, use a versão anterior (Menu › Versão anterior).':'Prévia: nada é salvo';
+const canSee=v=>!D.vis||['inicio','menu'].includes(v)||D.vis.includes(v)||(v==='admin'&&(D.admin||Object.values(D.perm||{}).some(x=>x===true||x===1)));
+const nome=()=>PF.nome||(REAL?(EMAIL.split('@')[0].replace(/[._-]+/g,' ').replace(/\d+/g,'').trim().replace(/\b\w/g,c=>c.toUpperCase())||'Usuário'):'Luiz Fernando'),prim=()=>nome().split(/\s+/)[0];
+const ini=()=>nome().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const avH=()=>PF.foto?`<img src="${PF.foto}" alt="">`:ini();
+const salvaPF=()=>{try{localStorage.setItem(PK,JSON.stringify(PF))}catch(e){}try{if(REAL&&window.db)db.collection('acessos').doc(D.uid).set({perfilFoto:PF.foto||null,perfilNome:PF.nome||null},{merge:true}).catch(()=>{})}catch(e){}};
+if(REAL&&window.db)db.collection('acessos').doc(D.uid).get().then(d=>{const o=d.exists?d.data():{};let m=0;if(o.perfilFoto&&o.perfilFoto!==PF.foto){PF.foto=o.perfilFoto;m=1}if(o.perfilNome&&o.perfilNome!==PF.nome){PF.nome=o.perfilNome;m=1}if(m){try{localStorage.setItem(PK,JSON.stringify(PF))}catch(e){}render(1)}}).catch(()=>{});
+function reduzir(f){return new Promise((ok,er)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const L=220,c=document.createElement('canvas');c.width=c.height=L;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,L,L);ok(c.toDataURL('image/jpeg',.82))};im.onerror=er;im.src=r.result};r.onerror=er;r.readAsDataURL(f)})}
+/* ---------- topo ---------- */
+const SHR=['lotes','pesos','resultado','condenas','unif','func','solar','reg'];
+const top=(t,sub,left,right)=>{const fm=FD[cur],n=fm?nFil(cur):0;return `<header class="top">${left||''}<h1>${t}${sub?`<small>${sub}</small>`:''}</h1>${right||''}${fm?`<button class="ib" data-act="filtro" aria-label="Filtrar" style="position:relative">${ico('filtro')}${n?`<span class="dotb">${n}</span>`:''}</button>`:''}${SHR.includes(cur)?`<button class="ib" data-act="share" aria-label="Compartilhar ou exportar">${ico('share')}</button>`:''}<button class="ib" data-go="menu" aria-label="Menu">${ico('menu3')}</button></header>`+(n?`<div class="fchips">${Object.entries(FIL[cur]).flatMap(([k,vs])=>vs.map(v=>`<button data-frm="${k}|${esc(v)}">${esc((FD[cur].find(d=>d[0]===k)||[,k])[1])}: ${esc(v)} ${ico('x')}</button>`)).join('')}<button class="lk" data-act="flimpa">Limpar</button></div>`:'')};
+const topHome=()=>`<header class="top"><button class="av" data-act="perfil" aria-label="Perfil">${avH()}</button><h1>Olá, ${esc(prim())}<small>${ATT}</small></h1><button class="ib" data-go="lotes" aria-label="Buscar lote">${ico('search')}</button><button class="ib" data-go="menu" aria-label="Menu">${ico('menu3')}</button></header>`;
+const back=`<button class="ib" data-go="inicio" aria-label="Voltar">${ico('back')}</button>`;
+const draws=[];function chart(el,fn){if(!el)return;const ro=new ResizeObserver(()=>{if(el.clientWidth>40)fn(el)});ro.observe(el);draws.push(ro)}
+const ciLote=a=>`<div class="ci" style="background:${ST[a.st][2]};color:${ST[a.st][3]}">${ico('galpao')}</div>`;
+const txLote=a=>`<button class="tx" data-lote="${esc(a.lote)}">${ciLote(a)}<div class="t"><b>Aviário ${a.av} · ${esc(a.nuc)}</b><span>${a.idade} dias · ${n0(a.aves)} aves · ${esc(a.sexo)}</span></div><div class="v ${a.st==='alto'?'dn':''}">${fP(a.mort)}<small>ref. ${fP(a.ref)}</small></div></button>`;
+const yrs=(cur,key)=>`<div class="months" style="padding-top:0;margin-bottom:10px">${[...ANOS,'Tudo'].map(y=>`<button data-${key}="${y}" aria-pressed="${String(cur)===String(y)}">${y}</button>`).join('')}</div>`;
+const V={};
+const YR=[...ANOS,'Tudo'],stepY=(y,d)=>YR[Math.max(0,Math.min(YR.length-1,YR.indexOf(y)+d))];
+const mpick=(lab,val,key)=>`<div class="mpick"><div><small>${lab}</small><b>${val}</b></div><div class="ar"><button data-${key}="-1" aria-label="Anterior">‹</button><button data-${key}="1" aria-label="Próximo">›</button></div></div>`;
+const anoTxt=y=>y==='Tudo'?'Todos os anos':y;
+const TB={lotes:'a',res:'g',cond:'g',unif:'p',pesos:'a'};
+const tabs=(k,opts)=>`<div class="pad" style="padding-bottom:4px"><div class="seg ${opts.length>4?'sc':''}" role="group">${opts.map(([v,l])=>`<button data-tb="${k}:${v}" aria-pressed="${TB[k]===v}">${l}</button>`).join('')}</div></div>`;
+const pbar=(lab,p,txt,cls)=>`<div style="display:grid;grid-template-columns:104px 1fr auto;gap:10px;align-items:center;font-size:13px;padding:6px 0"><span>${lab}</span><div class="prog"><i class="${cls||''}" style="width:${Math.max(2,Math.min(100,p*100))}%"></i></div><span class="sm" style="min-width:92px;text-align:right">${txt}</span></div>`;
+/* ---------- início ---------- */
+V.inicio=()=>{const mort=pond(A,x=>x.mort),ref=pond(A,x=>x.ref),aves=sum(A,x=>x.aves),alto=A.filter(x=>x.st==='alto'),B=D.baixasDia,b7=sum(B.slice(-7),x=>x[1]),p7=sum(B.slice(-14,-7),x=>x[1]);
+  const ano=ANOS[ANOS.length-1],fy=F.filter(x=>x.ano===ano),fp=pond(fy,x=>x.fp),fpA=pond(F.filter(x=>x.ano===ano-1),x=>x.fp),un=pond(U,x=>x.u),cy=C.filter(x=>x.ano===ano),cp=sum(cy,x=>x.pc)/sum(cy,x=>x.peso);
+  const piores=[...A].sort((a,b)=>b.desvio-a.desvio).slice(0,3);
+  return topHome()+(REAL?`<div class="note" style="margin-top:12px"><span>Versão nova em teste. Para lançar dados, use a anterior.</span><button data-act="classic">Versão anterior</button></div>`:'')+`
+  <div class="sec"><div class="lbl">${ico('pulso')}Mortalidade dos lotes em andamento</div><div class="big ${mort>ref?'dn':''}">${fP(mort)}</div>
+   <p class="mut sm" style="margin:2px 0 12px">${mort>ref?'Acima':'Abaixo'} da referência para a mesma idade (${fP(ref)}). Média ponderada de ${A.length} lotes.</p>
+   <div class="duo"><div class="box"><span>Aves alojadas</span><b>${n0(aves)}</b></div><div class="box"><span>Baixas em 7 dias</span><b class="${b7>p7?'dn':'up'}">${n0(b7)}</b></div></div></div>
+  ${alto.length?`<button class="note" data-go="lotes" data-lf="alto" style="width:calc(100% - 32px);border:0;text-align:left;background:light-dark(#fde9ea,#3a1a1e)"><span style="color:var(--red)"><b>${alto.length} lotes acima da faixa esperada</b> para a idade. Toque para ver quais.</span></button>`:''}
+  ${(()=>{const su=SO.dias.length?suAt(SL):[],tp=sum(su,u=>u.p[SL]),te=sum(su.filter(u=>u.p[SL]!=null),u=>u.e[SL]),es=te?tp/te:null,pl=A.filter(a=>a.peso&&a.pesoRef),pk=pl.filter(a=>a.peso/a.pesoRef>=.95).length/pl.length,slots=PO.length*2,fil=sum(PO,p=>(p.granjeiro?1:0)+(p.ajudante?1:0)),okL=(A.length-alto.length)/A.length;
+   const r=(go,h)=>`<button data-go="${go}" style="all:unset;display:block;width:100%;cursor:pointer">${h}</button>`;
+   const ano=ANOS[ANOS.length-1],fy=F.filter(x=>x.ano===ano),fp=pond(fy,x=>x.fp),ca=pond(fy,x=>x.ca),mo=pond(fy,x=>x.mort),cyy=C.filter(x=>x.ano===ano),cd=sum(cyy,x=>x.pc)/sum(cyy,x=>x.peso)*100;
+   const hi=(v,m)=>v>=m?'g':v>=m*.97?'a':'r',lo=(v,m)=>v<=m?'g':v<=m*1.05?'a':'r';
+   return `<div class="sec"><h2>Metas<button class="lk" data-go="admin" data-at2="m">Ajustar</button></h2><div class="lbl" style="margin:-4px 0 4px">Lotes em andamento</div>${r('lotes',pbar('Mortalidade',okL,`${A.length-alto.length} de ${A.length} na faixa`,okL<.8?'a':'g'))}${r('pesos',pbar('Peso',pk,`${fP(pk,0)} no standard`,pk<.6?'r':pk<.8?'a':'g'))}${r('unif',pbar('Uniformidade',un/(META.unif/100),`${fP(un,1)} · meta ${META.unif}%`,un*100<META.unif?'r':'g'))}${es!=null&&canSee('solar')?r('solar',pbar('Energia solar',es/(META.solar/100),`${fP(es,0)} · meta ${META.solar}%`,es*100<META.solar?'r':'g')):''}${!slots||!canSee('func')?'':r('func',pbar('Quadro',fil/slots,`${slots-fil} vaga${slots-fil===1?'':'s'}`,fil<slots?'a':'g'))}
+    <div class="lbl" style="margin:12px 0 4px">Lotes fechados em ${ano}</div>${r('resultado',pbar('Fator prod.',fp/META.fp,`${nd(fp)} · meta ${META.fp}`,hi(fp,META.fp)))}${r('resultado',pbar('Conversão',META.ca/ca,`${nd(ca,3)} · meta ${nd(META.ca,2)}`,lo(ca,META.ca)))}${r('lotes',pbar('Mortalidade',META.mort/mo,`${nd(mo,2)}% · máx ${nd(META.mort,1)}%`,lo(mo,META.mort)))}${r('condenas',pbar('Condenas',META.cond/cd,`${nd(cd,2)}% · máx ${nd(META.cond,1)}%`,lo(cd,META.cond)))}
+    <p class="mut sm" style="margin:6px 0 0">Verde = dentro da meta; amarelo = perto; vermelho = fora. Peso no standard = até ${100-META.peso}% abaixo da meta de peso. Toque numa linha para abrir o módulo.</p></div>`})()}
+  <div class="sec"><h2>Baixas por dia<span class="mut sm" style="font-weight:400">últimos 14 dias</span></h2><div class="fig" id="cb" style="height:170px"></div>
+   <p class="mut sm" style="margin:6px 0 0">Mortes + eliminados de todos os lotes alojados. ${b7>p7?'Subiu':'Caiu'} ${fP(Math.abs(b7/p7-1),1)} em relação aos 7 dias anteriores.</p></div>
+  <div class="sec"><h2>Lotes que pedem atenção<button class="lk" data-go="lotes">Lotes ${ico('chev')}</button></h2>${piores.map(txLote).join('')}</div>
+  <div class="sec"><h2>Indicadores de ${ano}</h2>
+   <button class="tx" data-go="resultado"><div class="ci" style="background:var(--p-rec);color:#1f8fb3">${ico('barras')}</div><div class="t"><b>Fator de produção</b><span>${fy.length} lotes fechados · ${ano-1}: ${nd(fpA)}</span></div><div class="v">${nd(fp)}<small class="${fp>=fpA?'up':'dn'}">${fp>=fpA?'▲':'▼'} ${nd(Math.abs(fp-fpA))}</small></div></button>
+   <button class="tx" data-go="unif"><div class="ci" style="background:var(--p-guard);color:#c99a2e">${ico('alvo')}</div><div class="t"><b>Uniformidade de pintinhos</b><span>${U.length} lotes · meta 80%</span></div><div class="v">${fP(un,1)}<small>${un>=.8?'na meta':'abaixo da meta'}</small></div></button>
+   <button class="tx" data-go="condenas"><div class="ci" style="background:var(--p-ess);color:#e08a6f">${ico('escudo')}</div><div class="t"><b>Condenas</b><span>% do peso abatido</span></div><div class="v">${fP(cp)}<small>${n0(sum(cy,x=>x.pc)/1000)} t condenadas</small></div></button></div>
+  <div class="sec" style="border:0"><h2>Acesso rápido</h2><div class="menu">
+   ${[['lotes','pulso','Mortalidade'],['pesos','balanca','Pesos'],['condenas','escudo','Condenas'],['resultado','barras','Resultado'],['unif','alvo','Uniformidade'],['menu','menu3','Mais']].filter(x=>canSee(x[0])).map(([g,i,l])=>`<button class="mt" data-go="${g}">${ico(i)}${l}</button>`).join('')}</div></div>`};
+function drawBaixas(el){const B=D.baixasDia,W=el.clientWidth,H=el.clientHeight,m={l:4,r:4,t:22,b:22},mx=Math.max(...B.map(x=>x[1]))*1.08,bw=(W-m.l-m.r)/B.length,y=v=>H-m.b-v/mx*(H-m.t-m.b);
+  let g=B.map(([d,v],k)=>{const last=k===B.length-1;return `<rect x="${m.l+k*bw+bw*.18}" y="${y(v)}" width="${bw*.64}" height="${H-m.b-y(v)}" rx="4" fill="${last?'var(--g)':'var(--tint)'}"/>`+((W>=420||k%2===B.length%2)?`<text x="${m.l+k*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${+d.slice(8)}</text>`:'')}).join('');
+  const L=B[B.length-1];g+=`<text x="${W-m.r}" y="${y(L[1])-7}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)">${n0(L[1])}</text>`;
+  el.innerHTML=`<svg role="img" aria-label="Baixas por dia">${g}</svg>`}
+/* ---------- lotes ---------- */
+const LF={q:'',f:'',m:'l'},OPEN=new Set(Object.entries(grp(A,a=>a.nuc)).sort((a,b)=>pond(b[1],x=>x.desvio)-pond(a[1],x=>x.desvio)).slice(0,1).map(x=>x[0])),stCls=s=>s==='alto'?'dn':s==='atencao'?'am':'';
+V.lotes=()=>top('Mortalidade',TB.lotes==='a'?`${A.length} lotes em andamento`:'Lotes fechados',back)+tabs('lotes',[['a','Em andamento'],['f','Fechados']])+(TB.lotes==='f'?vFech():`<div class="pad"><div class="search"><label>${ico('search')}<input id="q" placeholder="Buscar núcleo, aviário ou lote" value="${esc(LF.q)}" aria-label="Buscar lote"></label></div>
+  <div class="duo" id="lduo"></div>
+  <div class="seg" style="margin-top:12px" role="group" aria-label="Situação">${[['','Todos'],['alto','Acima'],['atencao','Atenção'],['ok','Normais']].map(([v,l])=>`<button data-lf="${v}" aria-pressed="${LF.f===v}">${l}</button>`).join('')}</div>
+  <div class="seg" style="margin-top:8px" role="group" aria-label="Visualização">${[['l','Lista'],['t','Tabela'],['i','Idade'],['g','Gráficos']].map(([v,l])=>`<button data-lm="${v}" aria-pressed="${LF.m===v}">${l}</button>`).join('')}</div>
+  <div id="llist" style="margin-top:14px"></div><p class="mut sm" style="margin:12px 0 0">Referência = mortalidade mediana dos lotes fechados na mesma idade. "Acima" = pior que 75% dos lotes; "Atenção" = acima da mediana.</p><button class="btn gh" style="margin-top:12px" data-act="pend">Gerar relatório de pendências</button></div>`);
+let MY=ANOS[ANOS.length-1],HQ='',HM='l';const HOP=new Set();
+const fechSel=y=>y==='Tudo'?F:F.filter(x=>x.ano===+y);
+function vFech(){const L=fechSel(MY),m=pond(L,x=>x.mort);
+  return `<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(MY),'my')}<div class="lbl">Mortalidade + eliminação</div><div class="big ${m>META.mort?'dn':''}">${nd(m,2)}%</div><div style="margin:4px 0 0"><span class="tag ${m<=META.mort?'t-ok':'t-r'}">meta: até ${nd(META.mort,1)}%</span></div>
+   <p class="mut sm" style="margin:2px 0 12px">Média ponderada pelas aves dos lotes fechados no período.</p>
+   <div class="duo"><div class="box"><span>Lotes fechados</span><b>${n0(L.length)}</b></div><div class="box"><span>Idade ao abate</span><b>${nd(pond(L,x=>x.idade),1)} dias</b></div></div></div>
+  <div class="pad"><div class="seg" role="group" style="margin-bottom:12px">${[['l','Lista por núcleo'],['g','Gráficos']].map(([v,l])=>`<button data-hm="${v}" aria-pressed="${HM===v}">${l}</button>`).join('')}</div><div class="search" ${HM==='g'?'style="display:none"':''}><label>${ico('search')}<input id="qh" placeholder="Buscar núcleo, aviário ou lote" value="${esc(HQ)}" aria-label="Buscar lote fechado"></label></div><div id="hlist"></div></div>`}
+const txFech=(x,m)=>`<button class="tx" data-fech="${esc(x.lote)}"><div class="ci" style="background:${x.mort>m*1.15?'light-dark(#fde9ea,#3a1a1e)':'var(--soft)'};color:${x.mort>m*1.15?'var(--red)':'var(--mut)'}">${ico('galpao')}</div><div class="t"><b>Aviário ${x.av} · ${x.rod}ª rodada</b><span>abate ${dBR(x.abate)} · ${nd(x.idade,0)} dias · ${esc(x.sexo)}</span></div><div class="v ${x.mort>m*1.15?'dn':''}">${nd(x.mort,2)}%<small>FP ${nd(x.fp)}</small></div></button>`;
+function hList(){const el=$('hlist');if(!el)return;if(HM==='g'){el.innerHTML=gFechados();flush();return}const q=HQ.toLowerCase(),A0=fechSel(MY),m=pond(A0,x=>x.mort),L=A0.filter(x=>!q||(x.nuc+' aviário '+x.av+' '+x.lote).toLowerCase().includes(q)),G=grp(L,x=>x.nuc),ks=Object.keys(G).sort((a,b)=>pond(G[b],x=>x.mort)-pond(G[a],x=>x.mort));
+  el.innerHTML=`<div style="display:flex;justify-content:flex-end;margin:-4px 0 8px"><button class="lk" data-act="hopall">${HOP.size?'Recolher todos':'Expandir todos'}</button></div>`+ks.map(k=>{const g=G[k],mm=pond(g,x=>x.mort),op=!!q||HOP.has(k);return `<button class="grp" data-hg="${esc(k)}" aria-expanded="${op}"><span class="t"><b>${esc(k)}</b><span>${g.length} lote${g.length>1?'s':''} · FP ${nd(pond(g,x=>x.fp))}</span></span><span class="v ${mm>m?'dn':''}">${nd(mm,2)}%<small>média ${nd(m,2)}%</small></span><span class="cv" style="transform:rotate(${op?90:0}deg)">${ico('chev')}</span></button>`+(op?`<div class="gin">${g.sort((a,b)=>b.abate.localeCompare(a.abate)).map(x=>txFech(x,m)).join('')}</div>`:'')}).join('')||'<div class="empty">Nenhum lote encontrado.</div>'}
+function openFech(id){const x=F.find(y=>y.lote===id);if(!x)return;const yr=F.filter(y=>y.ano===x.ano),fm=pond(yr,y=>y.fp);
+  sheet(`Aviário ${x.av} · ${esc(x.nuc)}`,`<div class="bd"><div><div class="lbl">Fator de produção · lote ${esc(x.lote)}</div><div class="big">${nd(x.fp)}</div><div style="margin-top:6px"><span class="tag ${x.fp>=fm?'t-ok':'t-a'}">${x.fp>=fm?'acima':'abaixo'} da média de ${x.ano} (${nd(fm)})</span></div></div>
+   <div class="brk" style="margin-top:0"><span>Ganho médio diário</span><span>${nd(x.gmd,1)} g/dia</span><span>Conversão alimentar</span><span>${nd(x.ca,3)}</span><span>IEP</span><span>${nd(x.iep,1)}</span><span>Peso ao abate</span><span>${nd(x.peso,3)} kg</span><span>Idade ao abate</span><span>${nd(x.idade,0)} dias</span><span>Mortalidade + eliminação</span><span>${nd(x.mort,2)}%</span><span>Condenas</span><span>${nd(x.cond,2)}%</span><span>Aves abatidas</span><span>${n0(x.aves)}</span></div>
+   <div class="kpis"><div class="k"><span>Abate</span><b>${dBR(x.abate)}</b></div><div class="k"><span>Rodada · sexo</span><b>${x.rod}ª · ${esc(x.sexo)}</b></div><div class="k"><span>Incubatório</span><b>${esc(x.inc||'–')}</b></div><div class="k"><span>Linhagem · nutrição</span><b>${esc(x.lin||'–')} · ${esc(x.nut||'–')}</b></div></div>
+   <p class="mut sm" style="margin:0">Técnico: ${esc(x.tec||'–')}</p></div>`)}
+function lList(){if(!$('llist'))return;const q=LF.q.toLowerCase(),L=A.filter(a=>(!LF.f||a.st===LF.f)&&(!q||(a.nuc+' aviário '+a.av+' '+a.lote).toLowerCase().includes(q)));
+  const al=L.filter(a=>a.st==='alto').length;$('lduo').innerHTML=`<div class="box"><span>Lotes na lista</span><b>${L.length}</b></div><div class="box"><span>Acima da faixa</span><b class="${al?'dn':''}">${al}</b></div>`;
+  if(!L.length){$('llist').innerHTML='<div class="empty">Nenhum lote encontrado.</div>';return}
+  const G=grp(L,a=>a.nuc),ks=Object.keys(G).sort((a,b)=>pond(G[b],x=>x.desvio)-pond(G[a],x=>x.desvio)),all=!!(q||LF.f);
+  if(LF.m==='i'){$('llist').innerHTML=matIdade(ks,G);return}
+  if(LF.m==='g'){$('llist').innerHTML=gAndamento(L);flush();return}
+  if(LF.m==='t'){$('llist').innerHTML=`<div class="gbox tbl"><table><thead><tr><th>Aviário</th><th>Idade</th><th>Aves</th><th>Mort.</th><th>Ref.</th><th>Dif.</th></tr></thead><tbody>${ks.map(k=>{const g=G[k],m=pond(g,x=>x.mort),r=pond(g,x=>x.ref);
+    return `<tr class="gt"><td>${esc(k)}</td><td>${g.length} lt</td><td>${n0(sum(g,x=>x.aves))}</td><td class="${m>r?'o':''}">${fP(m)}</td><td>${fP(r)}</td><td class="${m>r?'o':''}">${m>r?'+':''}${nd((m-r)*100,2)}</td></tr>`+g.sort((a,b)=>b.desvio-a.desvio).map(a=>`<tr data-lote="${esc(a.lote)}"><td><i class="dot" style="background:${ST[a.st][3]}"></i>Av. ${a.av}</td><td>${a.idade}d</td><td>${n0(a.aves)}</td><td class="${a.st==='alto'?'o':''}">${fP(a.mort)}</td><td>${fP(a.ref)}</td><td class="${a.st==='alto'?'o':''}">${a.desvio>0?'+':''}${nd(a.desvio*100,2)}</td></tr>`).join('')}).join('')}</tbody></table></div><p class="mut sm" style="margin:8px 0 0">Dif. em pontos percentuais. Toque numa linha para ver o lote.</p>`;return}
+  $('llist').innerHTML=ks.map(k=>{const g=G[k],m=pond(g,x=>x.mort),r=pond(g,x=>x.ref),na=g.filter(x=>x.st==='alto').length,op=all||OPEN.has(k);
+    return `<button class="grp" data-grp="${esc(k)}" aria-expanded="${op}"><span class="t"><b>${esc(k)}</b><span>${g.length} lote${g.length>1?'s':''}${na?` · <span class="dn">${na} acima</span>`:''}</span></span><span class="v ${m>r?'dn':''}">${fP(m)}<small>ref. ${fP(r)}</small></span><span class="cv" style="transform:rotate(${op?90:0}deg)">${ico('chev')}</span></button>`+
+     (op?`<div class="gin">${g.sort((a,b)=>b.desvio-a.desvio).map(txLote).join('')}</div>`:'')}).join('')}
+const RD0=D.ref.p50.map((v,i)=>i?v-D.ref.p50[i-1]:v);let MU='n';
+const heat=(v,al,i)=>{const r=al&&RD0[Math.min(i,42)]?v/al/RD0[Math.min(i,42)]:0;return r>2?'h3':r>1.5?'h2':r>1.2?'h1':''};
+let MW='d',MT='t';const MCL=new Set();
+function matIdade(ks,G){const N=Math.max(...ks.flatMap(k=>G[k].map(a=>a.idade))),wk=MW==='w';
+  const cols=wk?[...Array(Math.ceil((N+1)/7)).keys()]:[...Array(N+1).keys()],rng=c=>wk?[c*7,Math.min(c*7+6,N)]:[c,c];
+  const bx=(a,i)=>MT==='n'?(a.dm[i]||0):MT==='e'?((a.dc[i]||0)-(a.dm[i]||0)):(a.dc[i]||0),ac=MW==='a';const val=(a,c)=>{const[s,e]=rng(c);if(a.idade<s)return null;let v=0;for(let i=ac?0:s;i<=Math.min(e,a.idade);i++)v+=bx(a,i);return v};
+  const rref=c=>{const[s,e]=rng(c);let r=0;for(let i=s;i<=e;i++)r+=RD0[Math.min(i,42)]||0;return r};
+  const ht=(v,al,c)=>{if(MT!=='t')return '';if(ac){const p=D.ref.p50[Math.min(c,42)],r=al&&p?v/al/p:0;return r>1.5?'h3':r>1.25?'h2':r>1.1?'h1':''}const r=al&&rref(c)?v/al/rref(c):0;return r>2?'h3':r>1.5?'h2':r>1.2?'h1':''};
+  const fm=(v,al)=>MU==='n'?n0(v):nd(v/al*100,2);const allC=ks.every(k=>MCL.has(k));
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><div class="seg" style="flex:1;min-width:150px" role="group">${[['n','Aves'],['p','%']].map(([v,l])=>`<button data-mu="${v}" aria-pressed="${MU===v}">${l}</button>`).join('')}</div><div class="seg" style="flex:1;min-width:150px" role="group">${[['t','Total'],['n','Natural'],['e','Eliminada']].map(([v,l])=>`<button data-mt="${v}" aria-pressed="${MT===v}">${l}</button>`).join('')}</div><div class="seg" style="flex:1 1 100%" role="group">${[['d','Por dia'],['w','Por semana'],['a','Acumulada']].map(([v,l])=>`<button data-mw="${v}" aria-pressed="${MW===v}">${l}</button>`).join('')}</div></div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="lk" data-act="mclall">${allC?'Expandir todos':'Recolher todos'}</button></div>
+  <div class="gbox tbl"><table class="mx"><thead><tr><th>Aviário</th><th>Idade</th>${cols.map(c=>`<th>${wk?(c+1)+'ª sem':c}</th>`).join('')}</tr></thead><tbody>${ks.map(k=>{const g=G[k],op=!MCL.has(k),tot=cols.map(c=>{const h=g.filter(a=>val(a,c)!=null);return h.length?[sum(h,a=>val(a,c)),sum(h,a=>a.aves)]:null});
+   return `<tr class="gt" data-mcl="${esc(k)}" style="cursor:pointer"><td><span style="display:inline-block;transform:rotate(${op?90:0}deg);margin-right:4px;color:var(--mut)">›</span>${esc(k)}</td><td>${g.length} lt</td>${tot.map((t,c)=>t?`<td class="${ht(t[0],t[1],c)}">${fm(t[0],t[1])}</td>`:'<td></td>').join('')}</tr>`+(op?g.sort((a,b)=>b.desvio-a.desvio).map(a=>`<tr data-lote="${esc(a.lote)}"><td><i class="dot" style="background:${ST[a.st][3]}"></i>Av. ${a.av}</td><td>${a.idade}d</td>${cols.map(c=>{const v=val(a,c);return v==null?'<td class="nd"></td>':`<td class="${ht(v,a.aves,c)}">${fm(v,a.aves)}</td>`}).join('')}</tr>`).join(''):'')}).join('')}</tbody></table></div>
+  <div class="legend" style="margin-top:8px"><span><i class="h1"></i>acima do normal</span><span><i class="h2"></i>bem acima</span><span><i class="h3"></i>muito acima</span></div>
+  <p class="mut sm" style="margin:6px 0 0">${{t:'Baixas (mortes + eliminados)',n:'Mortes naturais',e:'Eliminados'}[MT]} ${ac?'acumuladas até cada dia':'por '+(wk?'semana':'dia')} de idade.${MT!=='t'?' Cores só na visão Total.':''} A cor compara com a mortalidade mediana dos lotes fechados no mesmo período de vida. Toque no núcleo para recolher ou expandir; toque num aviário para abrir o lote.</p>`}
+function openLote(id){const a=A.find(x=>x.lote===id);if(!a)return;const s=ST[a.st],dp=a.peso&&a.pesoRef?a.peso/a.pesoRef-1:null;
+  sheet(`Aviário ${a.av} · ${esc(a.nuc)}`,`<div class="bd"><div><div class="lbl">Mortalidade acumulada · ${a.idade} dias</div><div class="big ${a.st==='alto'?'dn':''}">${fP(a.mort)}</div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><span class="tag ${s[1]}">${s[0]}</span><span class="hero"><span class="chip">referência ${fP(a.ref)}</span></span><span class="chip" style="background:var(--soft);border-radius:99px;padding:2px 9px;font-size:11px">${a.desvio>0?'+':''}${nd(a.desvio*100,2)} p.p.</span></div></div>
+   <div><div class="fig" id="clote" style="height:190px"></div><div class="legend"><span><i style="background:var(--navy);height:3px;vertical-align:3px"></i>Este lote</span><span><i style="background:var(--mut);height:2px;vertical-align:3px"></i>Mediana</span><span><i style="background:var(--tint)"></i>Faixa normal (25% a 75%)</span></div></div>
+   <div><div class="lbl" style="margin-bottom:6px">Baixas por dia de idade</div><div class="gbox tbl"><table class="mx mxl"><thead><tr><th>Idade</th>${a.dc.map((_,i)=>`<th>${i}</th>`).join('')}</tr></thead><tbody><tr><td>Aves</td>${a.dc.map((v,i)=>`<td class="${heat(v,a.aves,i)}">${n0(v)}</td>`).join('')}</tr><tr><td>%</td>${a.dc.map(v=>`<td>${nd(v/a.aves*100,2)}</td>`).join('')}</tr></tbody></table></div></div>
+   <div class="kpis"><div class="k"><span>Mortes</span><b>${n0(a.morte)}</b></div><div class="k"><span>Eliminados</span><b>${n0(a.elim)}</b></div><div class="k"><span>Aves alojadas</span><b>${n0(a.aves)}</b></div><div class="k"><span>Alojamento</span><b>${dBR(a.aloj)}</b></div>
+    <div class="k"><span>Peso aos ${a.pesoIdade??'–'} dias</span><b>${a.peso?n0(a.peso)+' g':'–'} ${dp!=null?`<span class="sm ${dp<0?'dn':'up'}" style="font-weight:600">${dp>0?'+':''}${nd(dp*100,1)}%</span>`:''}</b></div><div class="k"><span>Rodada · sexo</span><b>${a.rod}ª · ${esc(a.sexo)}</b></div></div>
+   <p class="mut sm" style="margin:0">Lote ${esc(a.lote)}. Peso comparado ao Standard Qualitti (${SXN[a.sx]}, pinto de ${chegTxt(a)} na chegada): meta de ${a.pesoRef?n0(a.pesoRef)+' g':'–'} nessa idade.</p></div>`,()=>requestAnimationFrame(()=>drawLote($('clote'),a)))}
+function drawLote(el,a){const R=D.ref,N=Math.max(a.idade,7),W=el.clientWidth,H=el.clientHeight,m={l:34,r:10,t:10,b:22},mx=Math.max(a.mort,R.p75[Math.min(N,R.p75.length-1)]||0)*1.12,x=k=>m.l+k/N*(W-m.l-m.r),y=v=>H-m.b-v/mx*(H-m.t-m.b),ks=[...Array(N+1).keys()].filter(k=>R.p25[k]!=null);
+  let g='';[0,.5,1].forEach(f=>{const v=mx*f/1.12;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-5}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${nd(v*100,1)}%</text>`});
+  g+=`<polygon points="${ks.map(k=>x(k)+','+y(R.p75[k])).join(' ')} ${ks.slice().reverse().map(k=>x(k)+','+y(R.p25[k])).join(' ')}" fill="var(--tint)"/>`;
+  g+=`<polyline fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="4 4" points="${ks.map(k=>x(k)+','+y(R.p50[k])).join(' ')}"/>`;
+  g+=`<polyline fill="none" stroke="var(--navy)" stroke-width="2.6" stroke-linejoin="round" points="${a.cum.map((v,k)=>x(k)+','+y(v)).join(' ')}"/><circle cx="${x(a.cum.length-1)}" cy="${y(a.mort)}" r="4.5" fill="var(--navy)" stroke="var(--card)" stroke-width="2"/>`;
+  for(let k=0;k<=N;k+=7)g+=`<text x="${x(k)}" y="${H-5}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${k}d</text>`;
+  el.innerHTML=`<svg role="img" aria-label="Mortalidade acumulada do lote">${g}</svg>`}
+/* ---------- resultado ---------- */
+let RY=ANOS[ANOS.length-1],RD='nuc',RQ='',RK=[];
+function rkRows(rk){RK=rk;const q=RQ.toLowerCase(),mo=pond(fSel(),x=>x.mort);return rk.map((r,i)=>({r,i})).filter(o=>!q||o.r.k.toLowerCase().includes(q)).map(({r,i})=>`<tr><td><b class="pos ${i<3?'p1':''}">${i+1}º</b>${esc(r.k)}</td><td class="${RKM==='fp'?'b':''}">${nd(r.fp)}</td><td class="${RKM==='ca'?'b':''}">${nd(r.ca,3)}</td><td class="${RKM==='gmd'?'b':''}">${nd(r.gmd,1)}</td><td class="${r.mo>mo?'o':''} ${RKM==='mo'?'b':''}">${nd(r.mo,2)}%</td><td class="${RKM==='pe'?'b':''}">${nd(r.pe,2)}</td><td class="${RKM==='iep'?'b':''}">${nd(r.iep,0)}</td><td class="${RKM==='cd'?'b':''}">${nd(r.cd,2)}%</td><td>${r.n}</td></tr>`).join('')||'<tr><td colspan="9" class="mut">Nada encontrado.</td></tr>'}const DIM=[['nuc','Núcleo'],['tec','Técnico'],['inc','Incubatório'],['lin','Linhagem'],['nut','Nutrição'],['rod','Rodada']];let RKM='fp',FPV='r';const RKMS=[['fp','FP',1],['gmd','GMD',1],['ca','CA',-1],['mo','Mort.',-1],['pe','Peso',1],['iep','IEP',1],['cd','Cond.',-1]];
+const fSel=()=>RY==='Tudo'?F:F.filter(x=>x.ano===+RY);
+V.resultado=()=>{const L=fSel(),fp=pond(L,x=>x.fp),G=grp(L,x=>x[RD]),rk=Object.entries(G).map(([k,v])=>({k:RD==='rod'?k+'ª rodada':k,n:v.length,fp:pond(v,x=>x.fp),ca:pond(v,x=>x.ca),gmd:pond(v,x=>x.gmd),mo:pond(v,x=>x.mort),pe:pond(v,x=>x.peso),iep:pond(v,x=>x.iep),cd:pond(v,x=>x.cond)})).filter(r=>r.fp!=null).sort((a,b)=>{const s=RKMS.find(m=>m[0]===RKM)[2];return s*(b[RKM]-a[RKM])}),mn=Math.min(...rk.map(r=>r.fp)),mx=Math.max(...rk.map(r=>r.fp));
+  return top('Resultado zootécnico','Lotes fechados')+tabs('res',[['g','Visão geral'],['d','Desempenho'],['n','Relatório por núcleo'],['p','Mapeamento'],['m','Matriz'],['l','Lotes']])+(TB.res==='d'?vResDes():TB.res==='n'?vResNuc():TB.res==='p'?vResMap():TB.res==='l'?vResLotes():TB.res==='m'?vResMat():`<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(RY),'ry')}
+   <div class="lbl">Fator de produção · ${RY==='Tudo'?'todos os anos':RY}</div><div class="big">${nd(fp)}</div><div style="margin:4px 0 8px"><span class="tag ${fp>=META.fp?'t-ok':'t-r'}">meta ${META.fp} · ${fp>=META.fp?'atingida':'abaixo'}</span> <span class="tag ${pond(L,x=>x.ca)<=META.ca?'t-ok':'t-r'}">CA meta ${nd(META.ca,2)}</span></div>
+   <div class="brk"><span>Ganho médio diário</span><span>${nd(pond(L,x=>x.gmd),1)} g/dia</span><span>Conversão alimentar</span><span>${nd(pond(L,x=>x.ca),3)}</span><span>IEP</span><span>${nd(pond(L,x=>x.iep),1)}</span><span>Peso ao abate</span><span>${nd(pond(L,x=>x.peso),3)} kg</span><span>Idade ao abate</span><span>${nd(pond(L,x=>x.idade),1)} dias</span><span>Mortalidade + eliminação</span><span class="dn">${nd(pond(L,x=>x.mort),2)}%</span><span>Condenas</span><span>${nd(pond(L,x=>x.cond),2)}%</span><span style="color:var(--ink);font-weight:600">Lotes fechados</span><span style="color:var(--g)">${n0(L.length)}</span></div></div>
+  <div class="sec"><h2>Evolução do fator de produção</h2><div class="seg" role="group" style="margin-bottom:10px">${[['r','Por rodada'],['m','Por mês'],['a','Por ano']].map(([v,l])=>`<button data-fpv="${v}" aria-pressed="${FPV===v}">${l}</button>`).join('')}</div><div class="fig" id="cfp" style="height:190px"></div><p class="mut sm" style="margin:6px 0 0">Média ponderada pelas aves abatidas. Quanto maior, melhor.</p></div>
+  <div class="sec" style="border:0"><h2>Ranking<span class="mut sm" style="font-weight:400">${rk.length} ${DIM.find(d=>d[0]===RD)[1].toLowerCase()}s</span></h2><div class="seg sc" role="group" aria-label="Ranking por">${DIM.map(([k,l])=>`<button data-rd="${k}" aria-pressed="${RD===k}">${l}</button>`).join('')}</div><div class="seg sc" role="group" style="margin-top:8px" aria-label="Ordenar por">${RKMS.map(([k,l])=>`<button data-rkm="${k}" aria-pressed="${RKM===k}">${l}</button>`).join('')}</div>
+   <div class="search" style="margin:12px 0 10px"><label>${ico('search')}<input id="qr" placeholder="Filtrar ranking" value="${esc(RQ)}" aria-label="Filtrar ranking"></label></div>
+   <div class="gbox tbl"><table><thead><tr><th>${DIM.find(d=>d[0]===RD)[1]}</th><th>FP</th><th>CA</th><th>GMD</th><th>Mort.</th><th>Peso</th><th>IEP</th><th>Cond.</th><th>Lotes</th></tr></thead><tbody id="rkb">${rkRows(rk)}</tbody></table></div>
+   <p class="mut sm" style="margin:8px 0 0">Ordenado por ${RKMS.find(m=>m[0]===RKM)[1]} (${RKMS.find(m=>m[0]===RKM)[2]>0?'maior':'menor'} primeiro). Mort. = mortalidade + eliminação. Arraste a tabela para o lado.</p></div>`)};
+let RLQ='',RLS='fp',RM='fp';let MPS='f';const MPO=new Set();
+function vResLotes(){return `<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(RY),'ry')}<div class="search"><label>${ico('search')}<input id="qrl" placeholder="Buscar núcleo, aviário ou lote" value="${esc(RLQ)}" aria-label="Buscar lote"></label></div>
+  <div class="seg" role="group">${[['fp','Maior FP'],['fpb','Menor FP'],['ca','Melhor CA'],['abate','Mais recentes']].map(([v,l])=>`<button data-rls="${v}" aria-pressed="${RLS===v}">${l}</button>`).join('')}</div><div id="rllist" style="margin-top:12px"></div></div>`}
+function rlList(){const el=$('rllist');if(!el)return;const q=RLQ.toLowerCase(),L=fSel().filter(x=>!q||(x.nuc+' aviário '+x.av+' '+x.lote).toLowerCase().includes(q)),fm=pond(fSel(),x=>x.fp);
+  const s={fp:(a,b)=>b.fp-a.fp,fpb:(a,b)=>a.fp-b.fp,ca:(a,b)=>a.ca-b.ca,abate:(a,b)=>b.abate.localeCompare(a.abate)}[RLS];const S=L.slice().sort(s),T=S.slice(0,RLN);
+  el.innerHTML=`<p class="mut sm" style="margin:0 0 8px">${L.length} lotes · toque para ver o detalhe</p><div class="gbox" style="padding:2px 12px">${T.map(x=>`<button class="tx" data-fech="${esc(x.lote)}"><div class="ci" style="background:var(--card);color:${x.fp>=fm?'var(--green)':'var(--red)'}">${ico('galpao')}</div><div class="t"><b>Aviário ${x.av} · ${esc(x.nuc)}</b><span>${x.rod}ª rod. · abate ${dBR(x.abate)} · CA ${nd(x.ca,3)}</span></div><div class="v">${nd(x.fp)}<small>GMD ${nd(x.gmd,1)}</small></div></button>`).join('')||'<div class="empty">Nenhum lote.</div>'}</div>${S.length>RLN?`<button class="btn gh" style="margin-top:10px" data-act="mais">Mostrar mais ${Math.min(50,S.length-RLN)}</button>`:''}`}
+let RLN=50;
+const MX=[['fp','FP',x=>x.fp,1,1],['gmd','GMD',x=>x.gmd,1,1],['ca','CA',x=>x.ca,3,-1],['iep','IEP',x=>x.iep,0,1],['mort','Mort. %',x=>x.mort,2,-1],['peso','Peso kg',x=>x.peso,3,1],['cond','Cond. %',x=>x.cond,2,-1]];let MXG='a';const MXO=new Set();
+function vResMat(){const M=MX.find(m=>m[0]===RM)||MX[0],f=M[2],dc=M[3],sg=M[4],L=MXG==='a'?F:fSel(),G=grp(L,x=>x.nuc),ks=Object.keys(G).sort();
+  const cols=MXG==='a'?ANOS.map(String):MXG==='r'?[...new Set(L.map(x=>String(x.rod)))].sort((a,b)=>a-b):[...new Set(L.map(x=>x.abate.slice(0,7)))].sort();
+  const inC=(x,c)=>MXG==='a'?String(x.ano)===c:MXG==='r'?String(x.rod)===c:x.abate.startsWith(c);
+  const cav=cols.map(c=>pond(L.filter(x=>inC(x,c)),f));
+  const cell=(arr,ci)=>{const z=arr.filter(x=>inC(x,cols[ci]));if(!z.length)return '<td class="nd"></td>';const v=pond(z,f);return `<td class="${(v-cav[ci])*sg>0?'up':(v-cav[ci])*sg<0?'o':''}">${nd(v,dc)}</td>`};
+  const all=ks.every(k=>MXO.has(k));
+  return `<div class="sec" style="padding-top:12px"><div class="seg sc" role="group">${MX.map(([v,l])=>`<button data-rm="${v}" aria-pressed="${RM===v}">${l}</button>`).join('')}</div>
+   <div class="seg" role="group" style="margin:8px 0 12px">${[['a','Por ano'],['r','Por rodada'],['m','Por mês']].map(([v,l])=>`<button data-mxg="${v}" aria-pressed="${MXG===v}">${l}</button>`).join('')}</div>
+   ${MXG!=='a'?mpick('Ano de abate',anoTxt(RY),'ry'):''}
+   <div style="display:flex;justify-content:flex-end;margin:4px 0 6px"><button class="lk" data-act="mxall">${all?'Recolher todos':'Expandir todos'}</button></div>
+   <div class="gbox tbl"><table class="mx mxl"><thead><tr><th>Núcleo › aviário</th>${cols.map(c=>`<th>${MXG==='a'?c:MXG==='r'?c+'ª':MESY(c)}</th>`).join('')}</tr></thead><tbody>${ks.map(k=>{const op=MXO.has(k),A2=grp(G[k],x=>x.av),as=Object.keys(A2).map(Number).sort((a,b)=>a-b);
+     return `<tr class="gt" data-mxo="${esc(k)}" style="cursor:pointer"><td><span style="display:inline-block;transform:rotate(${op?90:0}deg);margin-right:4px;color:var(--mut)">›</span>${esc(k)}</td>${cols.map((c,ci)=>cell(G[k],ci)).join('')}</tr>`+(op?as.map(a=>`<tr><td style="padding-left:22px">Av. ${a}</td>${cols.map((c,ci)=>cell(A2[a],ci)).join('')}</tr>`).join(''):'')}).join('')}<tr class="gt"><td>Empresa</td>${cav.map(v=>`<td>${v==null?'':nd(v,dc)}</td>`).join('')}</tr></tbody></table></div>
+   <p class="mut sm" style="margin:8px 0 0">${M[1]} médio. Linhas: núcleo › aviário (toque no núcleo para abrir). Colunas: ${MXG==='a'?'ano de abate':MXG==='r'?'rodada de '+anoTxt(RY):'mês de abate em '+anoTxt(RY)}. Verde = melhor que a empresa na coluna; vermelho = pior. Arraste para o lado.</p></div>`}
+function drawFP(el){const L=fSel(),byA=FPV==='a'||(FPV==='r'&&RY==='Tudo'),G=byA?grp(F,x=>x.ano):FPV==='m'?grp(L,x=>x.abate.slice(0,7)):grp(L,x=>x.rod),ks=Object.keys(G).sort(),vals=ks.map(k=>pond(G[k],x=>x.fp));
+  const W=el.clientWidth,H=el.clientHeight,m={l:16,r:16,t:30,b:22},mn=Math.min(...vals)*.985,mx=Math.max(...vals)*1.01,x=k=>ks.length>1?m.l+k*(W-m.l-m.r)/(ks.length-1):W/2,y=v=>H-m.b-(v-mn)/(mx-mn||1)*(H-m.t-m.b);
+  const pts=vals.map((v,k)=>x(k)+','+y(v)).join(' ');let g=`<polygon points="${x(0)},${H-m.b} ${pts} ${x(ks.length-1)},${H-m.b}" fill="var(--g)" fill-opacity=".08"/><polyline points="${pts}" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  vals.forEach((v,k)=>{const sel=RY==='Tudo'?false:k===vals.length-1;g+=`<circle cx="${x(k)}" cy="${y(v)}" r="3.5" fill="var(--card)" stroke="var(--g)" stroke-width="2"/>${(ks.length<=12||k%2===0)?`<text x="${x(k)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${byA?ks[k]:FPV==='m'?MESY(ks[k]):ks[k]+'ª'}</text>`:''}`;
+    if(k===0||k===vals.length-1||vals.length<=7||v===Math.max(...vals))g+=`<text x="${Math.min(W-22,Math.max(22,x(k)))}" y="${y(v)-9}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${nd(v)}</text>`});
+  el.innerHTML=`<svg role="img" aria-label="Fator de produção">${g}</svg>`}
+/* ---------- condenas ---------- */
+let CY=ANOS[ANOS.length-1];const CC=['#e08a6f','#d77fbf','#7fbf5a','#e2b64f','#5fa8c9','#b8bfcc'];
+V.condenas=()=>{const L=CY==='Tudo'?C:C.filter(x=>x.ano===+CY),pc=sum(L,x=>x.pc),pt=sum(L,x=>x.peso);
+  const cz={};Object.entries(D.causas).forEach(([m,o])=>{if(CY!=='Tudo'&&+m.slice(0,4)!==+CY)return;Object.entries(o).forEach(([k,v])=>cz[k]=(cz[k]||0)+v)});
+  let ce=Object.entries(cz).sort((a,b)=>b[1]-a[1]);const tot=sum(ce,x=>x[1])||1,top5=ce.slice(0,5),out=sum(ce.slice(5),x=>x[1]);if(out)top5.push(['Outras causas',out]);
+  const r=56,Cc=2*Math.PI*r;let acc=0;
+  const M=grp(L,x=>x.abate.slice(0,7)),mk=Object.keys(M).sort().slice(-8),mv=mk.map(k=>sum(M[k],x=>x.pc)/sum(M[k],x=>x.peso)),mm=Math.max(...mv,0.0001);
+  const N=grp(L,x=>x.nuc),nr=Object.entries(N).map(([k,v])=>({k,p:sum(v,x=>x.pc)/sum(v,x=>x.peso),t:sum(v,x=>x.pc),n:v.length})).sort((a,b)=>b.p-a.p),nmx=Math.max(...nr.map(x=>x.p));
+  return top('Condenas','% do peso abatido')+tabs('cond',[['g','Geral'],['c','Causas'],['p','Calos'],['m','Matriz']])+(TB.cond==='c'?vCausas(top5,ce,tot)+gCausasMes(ce):TB.cond==='p'?vCalos():TB.cond==='m'?vCondMat():`<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(CY),'cy')}<div class="lbl">Condena em peso · ${CY==='Tudo'?'todos os anos':CY}</div><div class="big ${pc/pt*100>META.cond?'dn':''}">${fP(pc/pt,3)}</div><div style="margin:4px 0 4px"><span class="tag ${pc/pt*100<=META.cond?'t-ok':'t-r'}">meta: até ${nd(META.cond,1)}%</span></div>
+   <div class="duo" style="margin-top:10px"><div class="box"><span>Peso condenado</span><b>${nd(pc/1000,1)} t</b></div><div class="box"><span>Abates</span><b>${n0(L.length)}</b></div></div></div>
+  ${gCondGeral(L)}
+  <div class="sec" style="border:0"><h2>Por núcleo</h2><div class="gbox tbl"><table><thead><tr><th>Núcleo</th><th>% peso</th><th>Condenado</th><th>Abates</th></tr></thead><tbody>${nr.map((x,i)=>`<tr><td>${esc(x.k)}</td><td class="${x.p>pc/pt?'o':''}"><b>${fP(x.p)}</b></td><td>${nd(x.t/1000,1)} t</td><td>${x.n}</td></tr>`).join('')}<tr class="gt"><td>Total</td><td>${fP(pc/pt)}</td><td>${nd(pc/1000,1)} t</td><td>${L.length}</td></tr></tbody></table></div><p class="mut sm" style="margin:8px 0 0">Em vermelho: acima da média da empresa no período.</p></div>`)};
+const KPC=['var(--p-ess)','var(--p-var)','var(--p-div)','var(--p-guard)'];
+function vCausas(top5,ce,tot){const r=56,Cc=2*Math.PI*r;let acc=0;const mx=ce[0]?ce[0][1]:1;
+  return `<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(CY),'cy')}<div class="donut"><div class="d"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--soft)" stroke-width="20"/>${top5.map(([k,v],i)=>{const len=v/tot*Cc,s=`<circle cx="75" cy="75" r="${r}" fill="none" stroke="${CC[i]}" stroke-width="20" stroke-dasharray="${Math.max(0,len-1.5)} ${Cc}" stroke-dashoffset="${-acc}"/>`;acc+=len;return s}).join('')}</svg><div class="c"><b>${esc(top5[0]?top5[0][0]:'–')}</b><span>${top5[0]?fP(top5[0][1]/tot,1)+' do total':''}</span></div></div></div>
+   <div class="tiles">${top5.slice(0,4).map(([k,v],i)=>`<div class="tile" style="background:${KPC[i]}"><div class="tp"><span class="ic" style="color:${CC[i]}">${ico('escudo')}</span><span class="pc">${nd(v/tot*100,1)}<small>%</small></span></div><div><div class="nm">${esc(k)}</div><div class="vl">${nd(v/1000,1)} t</div></div></div>`).join('')}</div><div style="margin-top:8px">${top5.map(([k,v],i)=>`<div class="lg"><span><i style="background:${CC[i]}"></i>${esc(k)}</span><span>${fP(v/tot,1)} · ${nd(v/1000,1)} t</span></div>`).join('')}</div></div>
+  <div class="sec" style="border:0"><h2>Todas as causas<span class="mut sm" style="font-weight:400">${ce.length}</span></h2>${ce.map(([k,v])=>`<div class="row"><div class="tp"><span>${esc(k)}</span><span><b>${fP(v/tot,1)}</b> <span class="mut sm">${nd(v/1000,1)} t</span></span></div><div class="prog"><i style="width:${v/mx*100}%"></i></div></div>`).join('')}<p class="mut sm" style="margin:8px 0 0">% sobre o peso total condenado no período.</p></div>`}
+function vCalos(){const L=D.calos.slice().sort((a,b)=>a.data.localeCompare(b.data)),pb=sum(L,x=>x.pesoBalanca),cp=sum(L,x=>x.caloPeFrango),de=sum(L,x=>x.descarteReal*x.rendEsperado)/sum(L,x=>x.rendEsperado);
+  const M=grp(L,x=>x.data.slice(0,7)),mk=Object.keys(M).sort(),mv=mk.map(k=>sum(M[k],x=>x.descarteReal*x.rendEsperado)/sum(M[k],x=>x.rendEsperado)),mm=Math.max(...mv);
+  return `<div class="sec" style="padding-top:12px"><div class="lbl">${ico('escudo')}Descarte de pé por calo</div><div class="big ${de*100>META.calo?'dn':''}">${fP(de,1)}</div><div style="margin:4px 0 0"><span class="tag ${de*100<=META.calo?'t-ok':'t-r'}">meta: até ${META.calo}% de descarte</span></div><p class="mut sm" style="margin:2px 0 12px">Do rendimento esperado de pés, quanto foi descartado por calo. ${L.length} abates de ${dBR(L[0].data)} a ${dBR(L[L.length-1].data)}.</p>
+   <div class="duo"><div class="box"><span>Pé descartado</span><b>${nd(cp/1000,1)} t</b></div><div class="box"><span>Rendimento real</span><b>${fP(1-de,1)}</b></div></div></div>
+  ${gCalosDia(L,de)}<div class="sec"><h2>Mês a mês</h2><div style="display:flex;align-items:flex-end;gap:8px;height:150px">${mk.map((k,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:10.5px;font-weight:600;color:${i===mk.length-1?'var(--g)':'var(--mut)'}">${nd(mv[i]*100,0)}%</span><div style="width:100%;max-width:40px;height:${Math.max(3,mv[i]/mm*105)}px;border-radius:8px;background:${i===mk.length-1?'var(--g)':'var(--tint)'}"></div><span style="font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase">${MES[+k.slice(5)-1]}</span></div>`).join('')}</div></div>
+  <div class="sec" style="border:0"><h2>Abates</h2><div class="gbox tbl"><table><thead><tr><th>Data</th><th>Descarte</th><th>Calo (kg)</th><th>Esperado (kg)</th><th>Balança (kg)</th></tr></thead><tbody>${L.slice().reverse().map(x=>`<tr><td>${dBR(x.data)}</td><td class="${x.descarteReal>de?'o':''}"><b>${fP(x.descarteReal,1)}</b></td><td>${n0(x.caloPeFrango)}</td><td>${n0(x.rendEsperado)}</td><td>${n0(x.pesoBalanca)}</td></tr>`).join('')}</tbody></table></div><p class="mut sm" style="margin:8px 0 0">Em vermelho: acima da média do período.</p></div>`}
+let CMX='m';
+function vCondMat(){const ms=CMX==='a'?ANOS.map(String):[...new Set(C.map(x=>x.abate.slice(0,7)))].sort().slice(-6),L=C.filter(x=>ms.includes(x.abate.slice(0,7))),G=grp(L,x=>x.nuc),ks=Object.keys(G).sort(),av=ms.map(m=>{const z=L.filter(x=>x.abate.startsWith(m));return sum(z,x=>x.pc)/sum(z,x=>x.peso)});
+  return `<div class="sec" style="padding-top:12px"><div class="seg" role="group" style="margin-bottom:12px">${[['m','Núcleo × mês'],['a','Núcleo × ano']].map(([v,l])=>`<button data-cmx="${v}" aria-pressed="${CMX===v}">${l}</button>`).join('')}</div><div class="gbox tbl"><table><thead><tr><th>Núcleo</th>${ms.map(m=>`<th>${CMX==='a'?m:MESY(m)}</th>`).join('')}</tr></thead><tbody>${ks.map(k=>`<tr><td>${esc(k)}</td>${ms.map((m,i)=>{const z=G[k].filter(x=>x.abate.startsWith(m));if(!z.length)return '<td class="mut">–</td>';const p=sum(z,x=>x.pc)/sum(z,x=>x.peso);return `<td class="${p>av[i]?'o':''}">${nd(p*100,2)}</td>`}).join('')}</tr>`).join('')}<tr class="gt"><td>Empresa</td>${av.map(p=>`<td>${nd(p*100,2)}</td>`).join('')}</tr></tbody></table></div><p class="mut sm" style="margin:8px 0 0">${CMX==='a'?'Por ano de abate':'Últimos 6 meses de abate'}. % de condena em peso; vermelho = acima da média da empresa no período. Arraste para o lado.</p></div>`}
+/* ---------- uniformidade ---------- */
+V.unif=()=>{const u=pond(U,x=>x.u),na=U.filter(x=>x.u>=x.meta).length,I=grp(U,x=>x.inc),N=grp(U,x=>x.nuc),nr=Object.entries(N).map(([k,v])=>({k,u:pond(v,x=>x.u),n:v.length,nm:v.filter(x=>x.u>=x.meta).length/v.length,pp:pond(v,x=>x.peso)})).sort((a,b)=>b.u-a.u),al=U.filter(x=>x.al);
+  const bar=(v,m)=>`<div class="prog" style="position:relative"><i class="${v<m?'a':'g'}" style="width:${Math.min(100,v*100)}%"></i><span style="position:absolute;left:${m*100}%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5"></span></div>`;
+  return top('Uniformidade','Pintinhos no alojamento',back)+tabs('unif',[['p','Painel'],['a','Aviários'],['l','Lotes']])+(TB.unif==='a'?vUAv():TB.unif==='l'?vULotes():`<div class="sec" style="padding-top:12px"><div class="lbl">${ico('alvo')}Uniformidade ponderada</div><div class="big ${u*100<META.unif?'dn':''}">${fP(u,1)}</div><div style="margin:4px 0 0"><span class="tag ${u*100>=META.unif?'t-ok':'t-r'}">meta ${META.unif}% · ${u*100>=META.unif?'atingida':'abaixo'}</span></div><p class="mut sm" style="margin:6px 0 12px">% de pintinhos dentro de ±10% do peso médio da amostra.</p>
+   <div class="duo"><div class="box"><span>Lotes avaliados</span><b>${U.length}</b></div><div class="box"><span>Lotes na meta</span><b class="${na/U.length<.5?'dn':'up'}">${fP(na/U.length,1)}</b></div></div></div>
+  <div class="sec"><h2>Por incubatório</h2>${Object.entries(I).map(([k,v])=>{const x=pond(v,y=>y.u);return `<div class="row"><div class="tp"><span>${esc(k)}<br><span class="mut sm">${v.length} lotes · peso pinto ${nd(pond(v,y=>y.peso),1)} g</span></span><span><b class="${x<.8?'dn':'up'}">${fP(x,1)}</b></span></div>${bar(x,.8)}</div>`}).join('')}<p class="mut sm" style="margin:8px 0 0">Traço = meta de 80%.</p></div>${gUnif()}
+  <div class="sec"><h2>Por núcleo</h2><div class="gbox tbl"><table><thead><tr><th>Núcleo</th><th>Uniform.</th><th>Na meta</th><th>Peso pinto</th><th>Lotes</th></tr></thead><tbody>${nr.map(x=>`<tr><td>${esc(x.k)}</td><td class="${x.u<.8?'o':''}"><b>${fP(x.u,1)}</b></td><td>${fP(x.nm,0)}</td><td>${nd(x.pp,1)} g</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div><p class="mut sm" style="margin:8px 0 0">Em vermelho: abaixo da meta de 80%. Na meta = % dos lotes que bateram a meta.</p></div>
+  <div class="sec" style="border:0"><button class="tx" data-tb="unif:l" data-uf="c" style="padding:0;border:0"><div class="ci" style="background:var(--p-guard);color:var(--amber)">${ico('info')}</div><div class="t"><b>${al.length} lotes para conferir</b><span>dados da pesagem que não fecham</span></div><span style="color:var(--mut)">${ico('chev')}</span></button>
+   <button class="btn" style="margin-top:14px" data-act="pdfunif">Relatório por incubatório (PDF)</button><p class="mut sm" style="margin:8px 0 0">Gera um PDF para cada incubatório com os lotes dele, para enviar.</p></div>`)};
+let UQ='',UF='';
+function vUAv(){const G=grp(U,x=>x.nuc),ks=Object.keys(G).sort();
+  return `<div class="sec" style="padding-top:12px"><div class="gbox tbl"><table><thead><tr><th>Aviário</th><th>Média</th><th>Último</th><th>Peso pinto</th><th>Lotes</th></tr></thead><tbody>${ks.map(k=>{const A2=grp(G[k],x=>x.av),as=Object.keys(A2).map(Number).sort((a,b)=>a-b);
+    return `<tr class="gt"><td>${esc(k)}</td><td>${fP(pond(G[k],x=>x.u),1)}</td><td></td><td>${nd(pond(G[k],x=>x.peso),1)} g</td><td>${G[k].length}</td></tr>`+as.map(a=>{const L=A2[a].slice().sort((x,y)=>x.aloj.localeCompare(y.aloj)),m=pond(L,x=>x.u),u=L[L.length-1];
+      return `<tr><td>Av. ${a}</td><td class="${m<.8?'o':''}"><b>${fP(m,1)}</b></td><td class="${u.u<.8?'o':''}">${fP(u.u,1)}</td><td>${nd(pond(L,x=>x.peso),1)} g</td><td>${L.length}</td></tr>`}).join('')}).join('')}</tbody></table></div>
+   <p class="mut sm" style="margin:8px 0 0">Média = uniformidade ponderada de todos os lotes do aviário. Último = lote mais recente. Vermelho = abaixo da meta de 80%.</p></div>`}
+function vULotes(){return `<div class="sec" style="padding-top:12px"><div class="search"><label>${ico('search')}<input id="qu" placeholder="Buscar núcleo, aviário ou incubatório" value="${esc(UQ)}" aria-label="Buscar lote"></label></div>
+  <div class="seg" role="group">${[['','Todos'],['b','Abaixo da meta'],['c','Conferir']].map(([v,l])=>`<button data-uf="${v}" aria-pressed="${UF===v}">${l}</button>`).join('')}</div><div id="ulist" style="margin-top:12px"></div></div>`}
+function uList(){const el=$('ulist');if(!el)return;const q=UQ.toLowerCase(),L=U.filter(x=>(!q||(x.nuc+' aviário '+x.av+' '+x.inc).toLowerCase().includes(q))&&(!UF||(UF==='b'?x.u<x.meta:x.al))).sort((a,b)=>b.aloj.localeCompare(a.aloj)),T=L.slice(0,80);
+  el.innerHTML=`<p class="mut sm" style="margin:0 0 8px">${L.length} lotes${L.length>80?' · mostrando os 80 mais recentes':''}</p><div class="gbox" style="padding:2px 12px">${T.map(x=>`<div class="tx"><div class="ci" style="background:var(--card);color:${x.al?'var(--amber)':x.u<x.meta?'var(--red)':'var(--green)'}">${ico(x.al?'info':'alvo')}</div><div class="t"><b>Aviário ${x.av} · ${esc(x.nuc)}</b><span>${esc(x.inc)} · alojado ${dBR(x.aloj)} · pinto ${nd(x.peso,1)} g</span></div><div class="v ${x.u<x.meta?'dn':''}">${fP(x.u,1)}<small>${x.al?'conferir':x.u<x.meta?'abaixo':'na meta'}</small></div></div>`).join('')||'<div class="empty">Nenhum lote.</div>'}</div>`}
+/* ---------- pesos ---------- */
+let SXV='X';
+function stdView(k){const T=D.std[SXV];return `<div class="seg" role="group" style="margin-bottom:10px">${[['M','♂ Machos'],['F','♀ Fêmeas'],['X','Misto']].map(([v,l])=>`<button data-sxv="${v}" data-sk="${k}" aria-pressed="${SXV===v}">${l}</button>`).join('')}</div>
+  <div class="gbox tbl"><table class="mx mxl"><thead><tr><th>Pinto</th>${IDD.map(i=>`<th>${i===42?'42 d aj.':i+' d'}</th>`).join('')}</tr></thead><tbody>${Object.keys(T).sort().map(c=>`<tr class="${+c===43?'gt':''}"><td>${c} g</td>${T[c].map(v=>`<td>${n0(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="mut sm" style="margin:8px 0 0">Standard Qualitti de peso (g) por idade e peso do pinto na chegada · ${SXV==='X'?'versão ago/2026 · base de 608 lotes Cobb 500 mistos (P75 + regressão por peso de chegada)':'versão 05/10/2026'}. Lote misto usa a tabela de misto; lote sexado, a do sexo.</p>`}
+const PQ={q:'',f:'',m:'l'};const PCL=new Set();const PI=['7','14','21','28','35','42'];let PL=[];
+const txPeso=a=>`<button class="tx" data-lote="${esc(a.lote)}"><div class="ci" style="background:${a.dp<-.05?'light-dark(#fde9ea,#3a1a1e)':a.dp<0?'var(--p-guard)':'var(--p-div)'};color:${a.dp<-.05?'var(--red)':a.dp<0?'var(--amber)':'var(--green)'}">${ico('balanca')}</div><div class="t"><b>Aviário ${a.av} · ${esc(a.nuc)}</b><span>pesagem aos ${a.pesoIdade} dias · meta ${n0(a.pesoRef)} g · ${SXN[a.sx].toLowerCase()} · pinto ${chegTxt(a)}</span></div><div class="v">${n0(a.peso)} g<small class="${a.dp<0?'dn':'up'}">${a.dp>0?'+':''}${nd(a.dp*100,1)}%</small></div></button>`;
+function pList(){if(!$('plist'))return;const q=PQ.q.toLowerCase(),L=PL.filter(a=>(!q||(a.nuc+' aviário '+a.av).toLowerCase().includes(q))&&(!PQ.f||(PQ.f==='b'?a.dp<-.05:a.dp>=-.05)));
+  if(PQ.m==='g'){$('plist').innerHTML=gPesos();flush();return}
+  if(PQ.m==='i'){const all=A.filter(a=>(!q||(a.nuc+' aviário '+a.av).toLowerCase().includes(q))&&(!PQ.f||L.some(x=>x.lote===a.lote))),G=grp(all,a=>a.nuc),ks=Object.keys(G).sort();
+    const c=(a,i)=>{const v=a.pesos[i];if(v==null)return '<td class="nd"></td>';const d=v/stdAt(a.sx,a.cheg,+i)-1;return `<td class="${d<-.05?'o':d>.03?'up':''}">${n0(v)}<small class="dd">${d>0?'+':''}${nd(d*100,1)}%</small></td>`};
+    $('plist').innerHTML=all.length?`<div class="gbox tbl"><table class="mx mp"><thead><tr><th>Aviário</th><th>Pinto</th>${PI.map(i=>`<th>${i} d</th>`).join('')}</tr></thead><tbody>${ks.map(k=>`<tr class="gh" data-pcl="${esc(k)}" style="cursor:pointer"><td colspan="${PI.length+2}"><span style="display:inline-block;transform:rotate(${PCL.has(k)?0:90}deg);margin-right:4px;color:var(--mut)">›</span>${esc(k)}</td></tr>`+(PCL.has(k)?[]:G[k].sort((a,b)=>a.av-b.av)).map(a=>`<tr data-lote="${esc(a.lote)}"><td>Av. ${a.av} <span class="mut sm">${a.sx==='X'?'misto':a.sx==='M'?'♂':'♀'}</span></td><td>${a.cheg?nd(a.cheg,0):'<span class="mut">43*</span>'}</td>${PI.map(i=>c(a,i)).join('')}</tr>`).join('')).join('')}</tbody></table></div><p class="mut sm" style="margin:8px 0 0">Peso médio (g) em cada pesagem e diferença para o Standard Qualitti do lote (sexo e peso do pinto na chegada). * peso de chegada não encontrado, usado 43 g. Vermelho = mais de 5% abaixo; verde = mais de 3% acima.</p>`:'<div class="empty">Nenhum lote encontrado.</div>';return}
+  $('plist').innerHTML=L.length?`<div class="gbox" style="padding:2px 12px">${L.map(txPeso).join('')}</div>`:'<div class="empty">Nenhum lote encontrado.</div>'}
+V.pesos=()=>{const L=PL=A.filter(a=>a.peso&&a.pesoRef).map(a=>({...a,dp:a.peso/a.pesoRef-1})).sort((a,b)=>a.dp-b.dp),md=pond(L,x=>x.dp),ab=L.filter(x=>x.dp<-.05).length;
+  return top('Evolução de pesos',TB.pesos==='h'?'Lotes fechados':TB.pesos==='s'?'Metas por idade':'Lotes em andamento',back)+tabs('pesos',[['a','Em andamento'],['s','Standard'],['h','Histórico']])+(TB.pesos==='s'?`<div class="sec" style="padding-top:12px">${stdView('a')}</div>`:TB.pesos==='h'?gPesoHist():`<div class="sec" style="padding-top:12px"><div class="lbl">${ico('balanca')}Peso dos lotes vs padrão</div><div class="big ${md<0?'dn':''}">${md>0?'+':''}${nd(md*100,1)}%</div><p class="mut sm" style="margin:2px 0 12px">Última pesagem de cada lote contra o Standard Qualitti, que muda conforme o sexo do lote e o peso do pinto na chegada.</p>
+   <div class="duo"><div class="box"><span>Lotes pesados</span><b>${L.length}</b></div><div class="box"><span>Mais de 5% abaixo</span><b class="${ab?'dn':''}">${ab}</b></div></div></div>
+  <div class="sec" style="border:0"><h2>Lotes<span class="mut sm" style="font-weight:400">pior primeiro</span></h2>
+   <div class="search"><label>${ico('search')}<input id="qp" placeholder="Buscar núcleo ou aviário" value="${esc(PQ.q)}" aria-label="Buscar lote"></label></div>
+   <div class="seg" role="group">${[['','Todos'],['b','Abaixo'],['p','No padrão']].map(([v,l])=>`<button data-pf="${v}" aria-pressed="${PQ.f===v}">${l}</button>`).join('')}</div><div class="seg" style="margin-top:8px" role="group">${[['l','Lista'],['i','Por idade'],['g','Gráficos']].map(([v,l])=>`<button data-pm="${v}" aria-pressed="${PQ.m===v}">${ico(v==='l'?'lista':v==='i'?'grade2':'barras','i ic')}${l}</button>`).join('')}</div><div id="plist" style="margin-top:12px"></div></div>`)};
+/* ---------- funcionários ---------- */
+const PO=D.postos,PE=D.pessoas,tc=s=>String(s||'').toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace(/\b(Da|De|Do|Dos|Das|E)\b/g,w=>w.toLowerCase());
+const nucN=s=>tc(String(s).replace(/^Fazenda\s+/i,'')).replace(/Paraiso/,'Paraíso').replace(/Valzinho/,'Vauzinho').replace(/ (\d)$/,' 0$1').replace('Aeroporto','Aeroporto 01').replace('Aeroporto 01 01','Aeroporto 01');
+const curto=n=>{const p=tc(n).split(' ');return p.length>2?p[0]+' '+p[p.length-1]:p.join(' ')};
+const FQ={m:'p',q:'',c:'',v:'a'},FOPEN=new Set();const HJ=new Date(D.hoje+'T12:00');
+const tempo=a=>{const m=Math.max(0,(HJ-new Date(a+'T12:00'))/2629800000);return m<12?Math.floor(m)+' meses':nd(m/12,1)+' anos'};
+V.func=()=>{const slots=PO.length*2,fil=sum(PO,p=>(p.granjeiro?1:0)+(p.ajudante?1:0)),sai=sum(PO,p=>(p.granjeiroSaindo?1:0)+(p.ajudanteSaindo?1:0)),G=grp(PO,p=>nucN(p.nucleo)),nv=Object.values(G).filter(g=>g.some(p=>!p.granjeiro||!p.ajudante)).length,af=PE.filter(p=>!/normal/i.test(p.situacao)).length;
+  return top('Funcionários',`${PE.length} pessoas ativas`,back)+`<div class="sec"><div class="lbl">${ico('pessoas')}Cobertura do quadro</div><div class="big ${fil/slots<.9?'dn':''}">${fP(fil/slots,1)}</div>
+   <p class="mut sm" style="margin:2px 0 12px">${fil} de ${slots} posições preenchidas (granjeiro + ajudante em cada par de aviários).</p>
+   <div class="duo"><div class="box"><span>Vagas em aberto</span><b class="${slots-fil?'dn':'up'}">${slots-fil}</b></div><div class="box"><span>Saídas previstas</span><b class="${sai?'am':''}">${sai}</b></div></div></div>
+  ${nv?`<div class="note" style="background:light-dark(#fde9ea,#3a1a1e)"><span style="color:var(--red)"><b>${nv} núcleo${nv>1?'s':''} com vaga</b> para preencher.${af?` ${af} pessoa${af>1?'s':''} afastada${af>1?'s':''}.`:''}</span></div>`:''}
+  <div class="pad"><div class="seg" role="group">${[['p','Postos'],['g','Pessoas'],['f','Férias']].map(([v,l])=>`<button data-fm="${v}" aria-pressed="${FQ.m===v}">${l}</button>`).join('')}</div><div id="flist" style="margin-top:14px"></div></div>`};
+function fList(){const el=$('flist');if(!el)return;
+  if(FQ.m==='p'){const G=grp(PO,p=>nucN(p.nucleo)),ks=Object.keys(G).sort((a,b)=>{const va=G[a].filter(p=>!p.granjeiro||!p.ajudante).length,vb=G[b].filter(p=>!p.granjeiro||!p.ajudante).length;return vb-va||a.localeCompare(b)});
+    const nome=(n,s)=>n?`${esc(curto(n))}${s?' <span class="tag t-a">saindo</span>':''}`:'<span class="tag t-r">vaga</span>';
+    const FU=FQ.v==='f',has=(n,s)=>n&&!(FU&&s);el.innerHTML=`<div class="seg" role="group" style="margin-bottom:12px">${[['a','Visão atual'],['f','Visão futura']].map(([v,l])=>`<button data-fv="${v}" aria-pressed="${FQ.v===v}">${l}</button>`).join('')}</div>${FU?'<p class="mut sm" style="margin:-4px 0 10px">Projeção depois das saídas já lançadas: quem está saindo conta como vaga.</p>':''}`+gCobertura()+ks.map(k=>{const g=G[k],f=sum(g,p=>(has(p.granjeiro,p.granjeiroSaindo)?1:0)+(has(p.ajudante,p.ajudanteSaindo)?1:0)),v=g.length*2-f,op=FOPEN.has(k)||(!FOPEN.size&&v>0&&k===ks[0]);
+      return `<button class="grp" data-fg="${esc(k)}" aria-expanded="${op}"><span class="t"><b>${esc(k)}</b><span>${g.length} pares de aviários${v?` · <span class="dn">${v} vaga${v>1?'s':''}</span>`:''}</span></span><span class="v ${v?'dn':''}">${fP(f/(g.length*2),0)}<small>cobertura</small></span><span class="cv" style="transform:rotate(${op?90:0}deg)">${ico('chev')}</span></button>`+
+       (op?`<div class="gin">${g.map(p=>`<button class="tx" data-posto="${PO.indexOf(p)}"><div class="ci" style="background:${!p.granjeiro||!p.ajudante?'light-dark(#fde9ea,#3a1a1e)':'var(--soft)'};color:${!p.granjeiro||!p.ajudante?'var(--red)':'var(--mut)'}">${ico('galpao')}</div><div class="t"><b>Aviários ${esc(p.aviarios)}</b><span style="display:block">Granjeiro: ${nome(p.granjeiro,p.granjeiroSaindo)}</span><span style="display:block">Ajudante: ${nome(p.ajudante,p.ajudanteSaindo)}</span></div><span style="color:var(--mut)">${ico('chev')}</span></button>`).join('')}</div>`:'')}).join('');el.innerHTML+=`<div class="g2" style="margin-top:12px"><button class="btn gh" data-act="prev">Planilha do RH</button><button class="btn gh" data-act="print">Imprimir</button></div><details style="margin-top:10px"><summary>Ações de administrador</summary><div class="g2" style="margin-top:8px"><button class="btn gh" data-act="prev">Importar lista inicial</button><button class="btn dg" style="border:1px solid var(--line)" data-act="prev">Zerar nomes</button></div></details>`;return}
+  if(FQ.m==='g'){const q=FQ.q.toLowerCase(),L=PE.filter(p=>(!q||(p.nome+' '+p.nucleo).toLowerCase().includes(q))&&(!FQ.c||(FQ.c==='g'?/granjeiro lider/i.test(p.cargo):FQ.c==='a'?/ajudante/i.test(p.cargo):!/granjeiro/i.test(p.cargo)))),G=grp(L,p=>nucN(p.nucleo));
+    el.innerHTML=`<div class="search"><label>${ico('search')}<input id="qf" placeholder="Buscar pessoa ou núcleo" value="${esc(FQ.q)}" aria-label="Buscar pessoa"></label></div><div class="seg" role="group">${[['','Todos'],['g','Granjeiros'],['a','Ajudantes'],['t','Outros']].map(([v,l])=>`<button data-fc="${v}" aria-pressed="${FQ.c===v}">${l}</button>`).join('')}</div>
+     <div style="margin-top:6px">${Object.keys(G).sort().map(k=>`<div class="dhead" style="text-transform:none;display:flex;justify-content:space-between"><span>${esc(k)}</span><span>${G[k].length}</span></div><div class="gbox" style="padding:2px 12px">${G[k].sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>{const ini2=tc(p.nome).split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');const ok=/normal/i.test(p.situacao);
+       return `<div class="tx"><div class="ci" style="border-radius:50%;background:var(--card);color:var(--g);font-weight:600;font-size:13px">${ini2}</div><div class="t"><b>${esc(tc(p.nome))}</b><span>${esc(tc(p.cargo))} · ${tempo(p.admissao)} de casa</span></div>${ok?'':`<span class="tag t-a" style="white-space:normal;text-align:center;max-width:96px">${esc(p.situacao.replace(/Afastado/i,'Afastado').replace(/ acima de 15 dias/,''))}</span>`}</div>`}).join('')}</div>`).join('')||'<div class="empty">Ninguém encontrado.</div>'}</div>`;return}
+  const M={};PE.forEach(p=>{const a=new Date(p.admissao+'T12:00');let d=new Date(HJ.getFullYear(),a.getMonth(),a.getDate(),12);if(d<HJ)d.setFullYear(d.getFullYear()+1);if(d.getFullYear()-a.getFullYear()<1)return;const k=d.getFullYear()*12+d.getMonth();(M[k]=M[k]||[]).push({p,d,anos:d.getFullYear()-a.getFullYear()})});
+  const ks=Object.keys(M).map(Number).sort((a,b)=>a-b).slice(0,12),mx=Math.max(...ks.map(k=>M[k].length));
+  el.innerHTML=`<p class="mut sm" style="margin:0 0 10px">Quem completa mais um ano de casa (período aquisitivo) em cada mês. A partir dessa data a pessoa ganha direito a mais 30 dias de férias, a tirar em até 12 meses.</p>`+ks.map(k=>{const L=M[k],op=FOPEN.has('m'+k);return `<button class="grp" data-fg="m${k}" aria-expanded="${op}"><span class="t"><b style="text-transform:capitalize">${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][k%12]} ${Math.floor(k/12)}</b><span><span class="prog" style="display:block;width:120px;margin-top:6px"><i style="width:${L.length/mx*100}%"></i></span></span></span><span class="v">${L.length}<small>pessoa${L.length>1?'s':''}</small></span><span class="cv" style="transform:rotate(${op?90:0}deg)">${ico('chev')}</span></button>`+
+    (op?`<div class="gin">${L.sort((a,b)=>a.d-b.d).map(x=>`<button class="tx" data-ferias="${esc(x.p.nome)}"><div class="ci" style="background:var(--p-guard);color:#c99a2e">${ico('cal')}</div><div class="t"><b>${esc(tc(x.p.nome))}</b><span>${esc(nucN(x.p.nucleo))} · ${esc(tc(x.p.cargo))}</span></div><div class="v">${String(x.d.getDate()).padStart(2,'0')}/${String(x.d.getMonth()+1).padStart(2,'0')}<small>${x.anos}º ano</small></div></button>`).join('')}</div>`:'')}).join('')}
+function openPosto(i){const p=PO[i],dl=`<datalist id="dlp">${PE.map(x=>`<option value="${esc(tc(x.nome))}">`).join('')}</datalist>`,tg=(id,on)=>`<button type="button" class="tg" id="${id}" aria-pressed="${!!on}" aria-label="Saindo"></button>`;
+  sheet(`${esc(nucN(p.nucleo))} · aviários ${esc(p.aviarios)}`,`<form class="bd" id="pof">${dl}<label class="fld">Granjeiro<input class="in" list="dlp" value="${esc(p.granjeiro?tc(p.granjeiro):'')}" placeholder="vaga — digite o nome"></label>
+   <div class="set" style="cursor:default;border:1px solid var(--line);border-radius:12px;padding:10px 12px"><div class="t"><b>Granjeiro saindo</b><span>desligamento ou aviso prévio lançado</span></div>${tg('t1',p.granjeiroSaindo)}</div>
+   <label class="fld">Ajudante<input class="in" list="dlp" value="${esc(p.ajudante?tc(p.ajudante):'')}" placeholder="vaga — digite o nome"></label>
+   <div class="set" style="cursor:default;border:1px solid var(--line);border-radius:12px;padding:10px 12px"><div class="t"><b>Ajudante saindo</b><span>desligamento ou aviso prévio lançado</span></div>${tg('t2',p.ajudanteSaindo)}</div>
+   <button class="btn">Salvar</button><p class="mut sm" style="margin:0">Só quem tem autorização no núcleo consegue alterar.</p></form>`,sh=>{sh.querySelectorAll('.tg').forEach(t=>t.onclick=()=>t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true'));sh.querySelector('#pof').onsubmit=e=>{e.preventDefault();closeSheet();toast(PVM())}})}
+function openFerias(nm){const p=PE.find(x=>x.nome===nm);if(!p)return;const dl=`<datalist id="dlp2">${PE.map(x=>`<option value="${esc(tc(x.nome))}">`).join('')}</datalist>`;
+  sheet('Planejar férias',`<form class="bd" id="frf">${dl}<div><b>${esc(tc(p.nome))}</b><div class="mut sm">${esc(nucN(p.nucleo))} · ${esc(tc(p.cargo))} · admissão ${dBR(p.admissao)}</div></div>
+   <label class="fld">Período pendente<select class="in"><option>Período atual</option><option>Período anterior (vencendo)</option></select></label>
+   <div class="g2"><label class="fld">Início das férias<input class="in" type="date"></label><label class="fld">Fim das férias<input class="in" type="date"></label></div>
+   <label class="fld">Substituto / folguista<input class="in" list="dlp2" placeholder="Quem cobre o posto"></label>
+   <button class="btn">Salvar planejamento</button><button type="button" class="btn dg" data-close>Remover planejamento</button></form>`,sh=>{sh.querySelector('#frf').onsubmit=e=>{e.preventDefault();closeSheet();toast(PVM())}})}
+/* ---------- energia solar ---------- */
+const SO=D.solar,SL=SO.dias.length-1,rz=(p,e)=>p!=null&&e?p/e:null;
+let SI=SL;const suAt=I=>SO.usinas.map(u=>{const w=u.p.slice(Math.max(0,I-6),I+1),we=u.e.slice(Math.max(0,I-6),I+1),r7p=sum(w,x=>x),r7e=sum(we.map((e,i)=>w[i]==null?0:e),x=>x),r=rz(u.p[I],u.e[I]);
+  const st=r==null?'sd':r<.05?'zero':r<.5?'mb':r<.8?'b':'ok';return{...u,r,r7:rz(r7p,r7e),rm:rz(u.mp,u.me),st}});
+const SST={sd:['Sem dado','t-a','Inversor não enviou dados do dia'],zero:['Sem geração','t-r','Gerou praticamente zero no dia'],mb:['Muito baixa','t-r','Abaixo de 50% da meta'],b:['Baixa','t-a','Entre 50% e 80% da meta'],ok:['Normal','t-ok','']};
+V.solar=()=>{if(!SO.dias.length)return top('Energia solar','Usinas',back)+'<div class="sec"><div class="empty">Nenhum dado de energia importado ainda.</div></div>';const SU=suAt(SI),SL=SI;const tp=sum(SU,u=>u.p[SL]),te=sum(SU.filter(u=>u.p[SL]!=null),u=>u.e[SL]),r=tp/te,mp=sum(SU,u=>u.mp),me=sum(SU,u=>u.me),al=SU.filter(u=>u.st!=='ok').sort((a,b)=>(a.r??-1)-(b.r??-1));
+  return top('Energia solar',`${SU.length} usinas`,back)+`<div class="sec">${mpick('Dia de produção',dBR(SO.dias[SL])+(SL===SO.dias.length-1?' · último':''),'sd')}<div class="lbl">${ico('sol')}Geração do dia · % da meta</div><div class="big ${r<.8?'dn':''}">${fP(r,0)}</div>
+   <p class="mut sm" style="margin:2px 0 12px">${n0(tp)} kWh gerados de ${n0(te)} kWh previstos. Ideal a partir de 80% da meta.</p>
+   <div class="duo"><div class="box"><span>Acumulado do mês</span><b class="${mp/me<.8?'dn':'up'}">${fP(mp/me,0)}</b></div><div class="box"><span>Usinas com alerta</span><b class="${al.length?'dn':''}">${al.length}</b></div></div>
+   <div class="g2" style="margin-top:12px"><button class="btn" data-act="pdfsolar">PDF diretoria</button><button class="btn gh" data-act="prev">Importar Excel</button></div></div>
+  ${al.length?`<div class="note" style="background:light-dark(#fde9ea,#3a1a1e)"><span style="color:var(--red)"><b>${al.length} usina${al.length>1?'s':''} para o técnico verificar.</b></span></div>`:''}
+  <div class="sec"><h2>14 dias até o dia escolhido<span class="mut sm" style="font-weight:400">% da meta</span></h2><div class="fig" id="csol" style="height:170px"></div><div class="legend"><span><i style="background:var(--tint)"></i>dia normal</span><span><i style="background:var(--g)"></i>abaixo de 80%</span><span><i style="background:var(--ink);height:2px;vertical-align:3px"></i>meta 80%</span></div></div>
+  <div class="sec"><h2>Alertas</h2>${al.length?`<div class="gbox" style="padding:2px 12px">${al.map(u=>`<div class="tx" data-usina="${esc(u.u)}" style="cursor:pointer"><div class="ci" style="background:${SST[u.st][1]==='t-r'?'light-dark(#fde9ea,#3a1a1e)':'var(--p-guard)'};color:${SST[u.st][1]==='t-r'?'var(--red)':'var(--amber)'}">${ico('sol')}</div><div class="t"><b>${esc(u.u)}</b><span>${SST[u.st][2]} · 7 dias: ${fP(u.r7,0)}</span></div><div class="v ${u.st==='b'?'am':'dn'}">${u.r==null?'–':fP(u.r,0)}<small>${SST[u.st][0]}</small></div></div>`).join('')}</div>`:'<div class="empty">Nenhuma usina com alerta.</div>'}</div>
+  <div class="sec"><h2>Todas as usinas</h2><div class="gbox tbl"><table><thead><tr><th>Usina</th><th>Dia</th><th>7 dias</th><th>Mês</th><th>Gerado</th></tr></thead><tbody>${SU.slice().sort((a,b)=>a.u.localeCompare(b.u)).map(u=>`<tr data-usina="${esc(u.u)}" style="cursor:pointer"><td><i class="dot" style="background:${u.st==='ok'?'var(--green)':SST[u.st][1]==='t-r'?'var(--red)':'var(--amber)'}"></i>${esc(u.u)}</td><td class="${u.r!=null&&u.r<.8?'o':''}">${u.r==null?'–':fP(u.r,0)}</td><td class="${u.r7<.8?'o':''}">${fP(u.r7,0)}</td><td class="${u.rm<.8?'o':''}">${fP(u.rm,0)}</td><td>${n0(u.p[SL])} kWh</td></tr>`).join('')}</tbody></table></div>
+   <p class="mut sm" style="margin:8px 0 0">Metas repassadas pelo último responsável técnico. Os números podem variar quando o inversor perde a internet e retransmite depois; a equipe confere sempre.</p></div>
+  <div class="sec" style="border:0"><h2>Mês a mês</h2>${SO.meses.slice(-6).reverse().map(([m,p,e])=>`<div class="row"><div class="tp"><span><span style="text-transform:capitalize">${MES[+m.slice(5)-1]}/${m.slice(2,4)}</span><br><span class="mut sm">${n0(p/1000)} MWh de ${n0(e/1000)} MWh</span></span><span><b class="${p/e<.8?'dn':''}">${fP(p/e,0)}</b></span></div><div class="prog"><i class="${p/e<.8?'r':'g'}" style="width:${Math.min(100,p/e*100)}%"></i></div></div>`).join('')}
+   <p class="mut sm" style="margin:8px 0 0">Prévia montada com a base de teste da Energia Solar.</p></div>`};
+function openUsina(nm){const u=SO.usinas.find(x=>x.u===nm);if(!u)return;const r=u.p.map((p,i)=>p!=null&&u.e[i]?p/u.e[i]*100:null),ok=r.filter(v=>v!=null);
+  sheet(esc(u.u),`<div class="bd"><div><div class="lbl">Galpões ${esc(u.g)} · últimos ${u.p.length} dias</div><div class="big">${nd(sum(u.p,x=>x)/sum(u.e.filter((e,i)=>u.p[i]!=null),x=>x)*100,0)}%</div><div class="mut sm">da estimativa no período · mês: ${fP(u.mp/u.me,0)}</div></div>
+   <div class="fig" id="cus" style="height:200px"></div>${leg([['var(--g)','% da meta no dia',1],['var(--ink)','meta '+META.solar+'%',1]])}
+   <div class="kpis"><div class="k"><span>Gerado no mês</span><b>${n0(u.mp)} kWh</b></div><div class="k"><span>Estimativa do mês</span><b>${n0(u.me)} kWh</b></div><div class="k"><span>Dias abaixo de ${META.solar}%</span><b class="dn">${ok.filter(v=>v<META.solar).length}</b></div><div class="k"><span>Dias sem dado</span><b>${r.length-ok.length}</b></div></div></div>`,
+   ()=>requestAnimationFrame(()=>chart($('cus'),el=>lineC(el,{x:SO.dias.map(d=>d.slice(8)),s:[{c:'var(--g)',v:r}],ref:META.solar,f:v=>nd(v,0)+'%',y0:1}))))}
+function drawSol(el){const SL=SI,N=Math.min(14,SI+1),ds=SO.dias.slice(SI-N+1,SI+1),vals=ds.map((d,k)=>{const i=SL-N+1+k,us=SO.usinas.filter(u=>u.p[i]!=null);return sum(us,u=>u.p[i])/sum(us,u=>u.e[i])}),W=el.clientWidth,H=el.clientHeight,m={l:4,r:4,t:20,b:22},mx=Math.max(1.1,...vals),bw=(W-m.l-m.r)/N,y=v=>H-m.b-v/mx*(H-m.t-m.b);
+  let g=vals.map((v,k)=>`<rect x="${m.l+k*bw+bw*.18}" y="${y(v)}" width="${bw*.64}" height="${H-m.b-y(v)}" rx="4" fill="${v<.8?'var(--g)':'var(--tint)'}"/>`+((W>=420||k%2===N%2)?`<text x="${m.l+k*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${+ds[k].slice(8)}</text>`:'')).join('');
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(.8)}" y2="${y(.8)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><text x="${W-m.r}" y="${y(vals[N-1])-6}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)">${fP(vals[N-1],0)}</text>`;
+  el.innerHTML=`<svg role="img" aria-label="Geração diária em % da meta">${g}</svg>`}
+/* ---------- registros ---------- */
+let RT='e';const NUCS=[...new Set(A.map(a=>a.nuc))].sort();
+const REGT={e:['Falta de energia','bolt'],q:['Qualidade de pintinhos','alvo'],c:['Requisição de combustível','car']};
+const EXR0={e:[['Vinagre 01','UC 2104558','12/11 · 14:20 às 16:05','1h45','38 L de diesel'],['Aroeira','UC 1988120','08/11 · 03:10 às 03:55','45 min','12 L de diesel'],['Flamboyant','UC 2230071','02/11 · 19:40 às 22:30','2h50','61 L de diesel']],
+  q:[['Aroeira · Aviário 95','42.500 pintinhos','06/11 · galpão 32 °C','Amônia 8 ppm','2 fora do padrão'],['Vauzinho · Aviário 79','32.130 pintinhos','28/10 · galpão 31 °C','Amônia 6 ppm','sem ocorrência']],
+  c:[['Flamboyant','Gerador do núcleo','14/11','200 L','aprovada'],['Paraíso 03','Trator','10/11','80 L','aprovada']]};
+const EXR=REAL?D.reg:EXR0;let REGM=-1;const REGMS=()=>[...new Set((EXR[RT]||[]).map(r=>(r[5]||'').slice(0,7)).filter(Boolean))].sort();
+V.reg=()=>{const MS=REGMS(),mi=REGM<0||REGM>=MS.length?MS.length-1:REGM,mes=MS[mi]||'',ex=REAL?(EXR[RT]||[]).filter(r=>(r[5]||'').startsWith(mes)):EXR[RT];return top('Registros',REAL?'Lançamentos das granjas':'Prévia com exemplos',back)+`<div class="pad"><div class="seg" role="group">${[['e','Energia'],['q','Pintinhos'],['c','Combustível']].map(([v,l])=>`<button data-rt="${v}" aria-pressed="${RT===v}">${l}</button>`).join('')}</div></div>
+  <div class="sec"><div class="lbl">${ico(REGT[RT][1])}${REGT[RT][0]}</div><div class="big">${ex.length}</div><p class="mut sm" style="margin:2px 0 12px">${REAL?'registros no mês escolhido':'registros nos últimos 30 dias'}</p>
+   ${RT==='e'&&!REAL?`<div class="duo"><div class="box"><span>Tempo sem energia</span><b>5h20</b></div><div class="box"><span>Diesel consumido</span><b>111 L</b></div></div>`:''}${RT==='e'&&REAL&&ex.length?`<div class="duo"><div class="box"><span>Diesel consumido</span><b>${nd(sum(ex,r=>parseFloat(r[4])||0),0)} L</b></div><div class="box"><span>Núcleos com falta</span><b>${new Set(ex.map(r=>r[0])).size}</b></div></div>`:''}
+   <button class="btn" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px" data-act="novoreg">${ico('plus')}Novo registro</button></div>
+  <div class="sec" style="border:0"><h2>Histórico<button class="lk" data-act="xls">Exportar Excel</button></h2>${mpick('Mês',REAL?(mes?['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+mes.slice(5)-1]+' '+mes.slice(0,4):'sem registros'):'Novembro 2026','rgm')}<div class="gbox" style="padding:2px 12px">${ex.map(r=>`<button class="tx" ${REAL?'':'data-act="novoreg"'}><div class="ci" style="background:var(--card);color:var(--g)">${ico(REGT[RT][1])}</div><div class="t"><b>${esc(r[0])}</b><span>${esc(r[2])} · ${esc(r[1])}</span></div><div class="v">${esc(r[3])}<small>${esc(r[4])}</small></div></button>`).join('')}</div>
+   <p class="mut sm" style="margin:8px 0 0">${REAL?'Toque num registro para ver; para lançar ou editar, use a versão anterior por enquanto.':'<span class="tag t-a">exemplo</span> Os registros reais ficam no banco do painel; aqui aparecem exemplos só para mostrar o formato.'}</p></div>`};
+function openReg(){const f=(l,inp)=>`<label class="fld">${l}${inp}</label>`,i=(t='text',ph='',m='')=>`<input class="in" type="${t}" ${m?`inputmode="${m}"`:''} placeholder="${ph}">`,sel=`<select class="in"><option>Selecione…</option>${NUCS.map(n=>`<option>${esc(n)}</option>`).join('')}</select>`;
+  const body={e:`${f('Núcleo',sel)}${f('Unidade consumidora',i('text','Ex.: 2104558','numeric'))}<div class="g2">${f('Data',`<input class="in" type="date" value="${D.hoje}">`)}${f('Nº do protocolo',i('text','opcional','numeric'))}${f('Hora início','<input class="in" type="time">')}${f('Hora retorno','<input class="in" type="time">')}</div>${f('Óleo diesel consumido (L)',i('number','0','decimal'))}${f('Observações','<textarea style="font:inherit;font-size:15px;min-height:70px"></textarea>')}<p class="prev" style="margin:0">Preencha só depois que a energia voltar.</p>`,
+    q:`<div class="g2">${f('Núcleo',sel)}${f('Aviário',i('number','Nº','numeric'))}${f('Data',`<input class="in" type="date" value="${D.hoje}">`)}${f('Qtd. de pintinhos',i('number','0','numeric'))}${f('Temp. do galpão (°C)',i('number','','decimal'))}${f('Temp. do caminhão (°C)',i('number','','decimal'))}${f('Cloacal fora do padrão',i('number','0','numeric'))}${f('Plumagem ruim',i('number','0','numeric'))}${f('Desidratação',i('number','0','numeric'))}${f('Umbigo aberto',i('number','0','numeric'))}${f('Hematoma articulações',i('number','0','numeric'))}${f('Amônia (ppm)',i('number','','decimal'))}</div>`,
+    c:`<div class="g2">${f('Data da solicitação',`<input class="in" type="date" value="${D.hoje}">`)}${f('Núcleo',sel)}</div>${f('Nome do solicitante',i('text','Quem está pedindo'))}<div class="g2">${f('Tipo de combustível','<select class="in"><option>Diesel S10</option><option>Diesel S500</option><option>Gasolina</option></select>')}${f('Quantidade (litros)',i('number','0','decimal'))}</div>${f('Motivo da solicitação','<textarea style="font:inherit;font-size:15px;min-height:70px" placeholder="Para que vai ser usado"></textarea>')}`}[RT];
+  sheet(REGT[RT][0],`<form class="bd" id="rgf">${body}<button class="btn">Salvar registro</button></form>`,sh=>{sh.querySelector('#rgf').onsubmit=e=>{e.preventDefault();closeSheet();toast(PVM())}})}
+/* ---------- produtos ---------- */
+const PRX0=[['10234','Ração inicial frango corte','kg','Fábrica'],['20411','Vacina Gumboro 1000 doses','fr','Sanidade'],['30872','Maravalha (cama)','m³','Granja'],['41120','Lâmpada LED 9W','un','Manutenção']];
+const PRX=REAL?D.prod:PRX0;
+let PQQ='';
+V.prod=()=>top('Consulta de produtos','Códigos e descrições',back)+`<div class="pad"><div class="search"><label>${ico('search')}<input id="qx" placeholder="Buscar por código ou nome" value="${esc(PQQ)}" aria-label="Buscar produto"></label></div></div>
+  <div class="sec"><div class="lbl">${ico('pacote')}Base de produtos</div><div class="mid">Atualize pelo Excel do sistema</div><p class="mut sm" style="margin:2px 0 12px">A base é importada por quem tem permissão e fica disponível para todos pesquisarem.</p><button class="btn gh" data-act="impprod">Importar base (Excel)</button></div>
+  <div class="sec" style="border:0"><h2>Resultados</h2><div class="gbox" style="padding:2px 12px" id="xlist"></div><p class="mut sm" style="margin:8px 0 0">${REAL?PRX.length+' produtos na base.':'<span class="tag t-a">exemplo</span> Itens fictícios só para mostrar o formato; a busca real usa a base importada.'}</p></div>`;
+function xList(){const q=PQQ.toLowerCase(),L=PRX.filter(p=>!q||(p[0]+' '+p[1]+' '+p[3]).toLowerCase().includes(q)).slice(0,60);$('xlist').innerHTML=L.map(p=>`<div class="tx"><div class="ci" style="background:var(--card);color:var(--g)">${ico('pacote')}</div><div class="t"><b>${esc(p[1])}</b><span>Código ${p[0]} · ${p[3]}</span></div><div class="v">${p[2]}<small>unidade</small></div></div>`).join('')||'<div class="empty">Nenhum produto encontrado.</div>'}
+/* ---------- administração ---------- */
+let AT2='p';const MODL=['Mortalidade','Pesos','Condenas','Resultado','Uniformidade','Funcionários','Energia solar','Registros','Produtos'];
+const ADU0=[[EMAIL,'Administrador principal','Todos os módulos',12],['tecnico.aroeira@qualitti.com.br','Técnico','Mortalidade, Pesos, Registros',5],['diretoria@qualitti.com.br','Diretoria','Resultado, Energia solar',2]];
+const ADU=REAL?(D.adu||[[EMAIL,'Você','—',0]]):ADU0;
+V.admin=()=>top('Administração','Pessoas, permissões e metas',back)+`<div class="pad"><div class="seg" role="group">${[['p','Pessoas'],['r','Permissões'],['m','Metas'],['u','Uso']].map(([v,l])=>`<button data-at="${v}" aria-pressed="${AT2===v}">${l}</button>`).join('')}</div></div>`+({
+  p:`<div class="sec"><h2>Cadastros pendentes${REAL&&D.pend&&D.pend.length?`<span class="tag t-r">${D.pend.length}</span>`:'<span class="tag t-ok">nenhum</span>'}</h2>${REAL&&D.pend&&D.pend.length?`<div class="gbox" style="padding:2px 12px;margin-bottom:8px">${D.pend.map(e=>`<div class="tx"><div class="ci" style="border-radius:50%;background:var(--card);color:var(--amber)">${ico('user')}</div><div class="t"><b>${esc(e)}</b><span>aguardando aprovação</span></div><button class="lk" data-act="prev">Aprovar</button></div>`).join('')}</div>`:''}<p class="mut sm" style="margin:0">Toda conta nova precisa ser aprovada aqui antes de acessar o painel.</p></div>
+   <div class="sec"><h2>Autorizar e-mail</h2><label class="fld">E-mail<input class="in" type="email" placeholder="nome@qualitti.com.br"></label>
+    <div class="set" style="cursor:default;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px"><div class="t"><b>Dispensar confirmação de e-mail</b><span>Só para quem você conhece pessoalmente</span></div><button type="button" class="tg" data-act="tg" aria-pressed="false" aria-label="Dispensar confirmação"></button></div>
+    <button class="btn" style="margin-top:12px" data-act="prev">Autorizar</button></div>
+   <div class="sec" style="border:0"><h2>E-mails autorizados<span class="mut sm" style="font-weight:400">${ADU.length}</span></h2><div class="gbox" style="padding:2px 12px">${ADU.map(u=>`<div class="tx"><div class="ci" style="border-radius:50%;background:var(--card);color:var(--g)">${ico('user')}</div><div class="t"><b>${esc(u[0])}</b><span>${u[1]}</span></div><button class="lk" data-act="prev">Remover</button></div>`).join('')}</div></div>`,
+  r:`<div class="sec" style="border:0"><h2>Quem tem acesso a quê</h2><div class="gbox" style="padding:2px 12px">${ADU.map(u=>`<button class="tx" data-act="perm" data-em="${esc(u[0])}"><div class="ci" style="border-radius:50%;background:var(--card);color:var(--g)">${ico('user')}</div><div class="t"><b>${esc(u[0].split('@')[0])}</b><span>${u[2]}</span></div><span style="color:var(--mut)">${ico('chev')}</span></button>`).join('')}</div><p class="mut sm" style="margin:8px 0 0">Toque numa pessoa para escolher os módulos que ela vê.</p></div>`,
+  m:`<div class="sec"><h2>Metas gerais</h2><p class="mut sm" style="margin:-6px 0 12px">Aparecem no Início e nos módulos (verde, amarelo ou vermelho).</p><div class="g2">${[['fp','Fator de produção (mín.)'],['ca','Conversão alimentar (máx.)'],['mort','Mortalidade fechados % (máx.)'],['cond','Condenas % (máx.)'],['unif','Uniformidade % (mín.)'],['solar','Energia solar % da estimativa (mín.)'],['calo','Descarte de pé por calo % (máx.)'],['peso','Peso no standard: % da meta (mín.)']].map(([k,l])=>`<label class="fld">${l}<input class="in" inputmode="decimal" data-meta="${k}" value="${String(META[k]).replace('.',',')}"></label>`).join('')}</div><div class="g2" style="margin-top:12px"><button class="btn" data-act="metasalva">Salvar metas</button><button class="btn gh" data-act="metareset">Valores iniciais</button></div></div>
+   <div class="sec" style="border:0"><h2>Standard de peso<button class="lk" data-act="prev">Editar faixas</button></h2><p class="mut sm" style="margin:-6px 0 12px">Metas usadas para comparar o peso dos lotes. Variam pelo sexo do lote e pelo peso do pinto na chegada.</p>${stdView('a')}<button class="btn gh" style="margin-top:14px" data-act="prev">Importar nova versão</button></div>`,
+  u:`<div class="sec"><div class="kpis"><div class="k"><span>Entradas no painel</span><b>${sum(ADU,u=>u[3])}</b></div><div class="k"><span>Pessoas autorizadas</span><b>${ADU.length}</b></div></div></div><div class="sec" style="border:0"><h2>Acessos por pessoa</h2>${ADU.map(u=>`<div class="row"><div class="tp"><span>${esc(u[0].split('@')[0])}<br><span class="mut sm">${esc(u[1])}</span></span><span><b>${u[3]}</b></span></div><div class="prog"><i style="width:${u[3]/Math.max(1,...ADU.map(x=>x[3]))*100}%"></i></div></div>`).join('')}<p class="mut sm" style="margin:8px 0 0">${REAL?'Total de entradas no painel por pessoa.':'<span class="tag t-a">exemplo</span> Na prévia os acessos são fictícios.'}</p></div>`}[AT2]);
+function openPerm(em){sheet('Permissões',`<div class="bd"><div><b>${esc(em)}</b><div class="mut sm">Escolha os módulos que essa pessoa vê</div></div><div class="chips" style="max-height:none">${MODL.map((m,i)=>`<button type="button" aria-pressed="${i<4}" data-ch>${esc(m)}</button>`).join('')}</div><button class="btn" id="pmok">Salvar</button></div>`,sh=>{sh.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));sh.querySelector('#pmok').onclick=()=>{closeSheet();toast(PVM())}})}
+
+/* ---------- gráficos genéricos ---------- */
+const CS=['var(--g)','#3E5F82','#d9a520','#5c9e3a','#c46fb0','#6b7280'];
+const CH=[],EXQ={};
+const plot=(id,h,fn,title)=>{EXQ[id]=[fn,title||''];CH.push([id,fn]);return `<div class="figw"><button class="fx" data-exp="${id}" aria-label="Ampliar gráfico">${ico('ampliar')}</button><div class="fig" id="${id}" style="height:${h}px"></div></div>`};
+function flush(){CH.splice(0).forEach(([id,fn])=>chart($(id),fn))}
+const leg=it=>`<div class="legend">${it.map(([c,l,d])=>`<span><i style="background:${c};${d?'height:3px;vertical-align:3px':''}"></i>${l}</span>`).join('')}</div>`;
+const tks=(mn,mx,n=3)=>[...Array(n+1)].map((_,i)=>mn+(mx-mn)*i/n);
+function lineC(el,o){const W=el.clientWidth,H=el.clientHeight,m={l:o.ml||40,r:12,t:14,b:22},n=o.x.length,vs=o.s.flatMap(s=>s.v).concat(o.band?o.band.flat():[],o.ref!=null?[o.ref]:[]).filter(v=>v!=null&&isFinite(v));if(!vs.length){el.innerHTML='';return}
+  let mn=o.y0?0:Math.min(...vs),mx=Math.max(...vs);const pd=(mx-mn)*.08||1;mn=o.y0?0:mn-pd;mx+=pd;
+  const x=i=>n>1?m.l+i*(W-m.l-m.r)/(n-1):W/2,y=v=>H-m.b-(v-mn)/(mx-mn)*(H-m.t-m.b),f=o.f||(v=>nd(v,1));let g='';
+  tks(mn,mx).forEach(v=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${f(v)}</text>`);
+  if(o.band){const[lo,hi]=o.band,ix=[...Array(n).keys()].filter(i=>lo[i]!=null&&hi[i]!=null);g+=`<polygon points="${ix.map(i=>x(i)+','+y(hi[i])).join(' ')} ${ix.slice().reverse().map(i=>x(i)+','+y(lo[i])).join(' ')}" fill="var(--tint)"/>`}
+  if(o.ref!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref)}" y2="${y(o.ref)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".45"/>`;
+  o.s.forEach((s,si)=>{let seg=[];const segs=[];s.v.forEach((v,i)=>{if(v==null||!isFinite(v)){if(seg.length)segs.push(seg);seg=[]}else seg.push(x(i)+','+y(v))});if(seg.length)segs.push(seg);
+    segs.forEach(p=>g+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.w||2.4}" ${s.d?'stroke-dasharray="5 4"':''} stroke-linejoin="round" stroke-linecap="round" points="${p.join(' ')}"/>`);
+    if(s.pt)s.v.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="var(--card)" stroke="${s.c}" stroke-width="2"/>`});
+    if(si===0&&!o.nolast){let li=s.v.length-1;while(li>=0&&s.v[li]==null)li--;if(li>=0)g+=`<circle cx="${x(li)}" cy="${y(s.v[li])}" r="4.5" fill="${s.c}" stroke="var(--card)" stroke-width="2"/><text x="${Math.min(W-m.r,x(li)+0)}" y="${y(s.v[li])-9}" text-anchor="${li>n*.7?'end':'middle'}" font-size="11" font-weight="700" fill="var(--ink)">${f(s.v[li])}</text>`}});
+  const st=Math.max(1,Math.ceil(n/(W<420?7:12)));o.x.forEach((l,i)=>{if(i%st===0||i===n-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${l}</text>`});
+  el.innerHTML=`<svg role="img">${g}</svg>`}
+function stackC(el,o){const W=el.clientWidth,H=el.clientHeight,m={l:38,r:8,t:12,b:22},n=o.x.length,tot=o.x.map((_,i)=>sum(o.s,s=>s.v[i])),mx=Math.max(...tot)*1.08||1,bw=(W-m.l-m.r)/n,y=v=>H-m.b-v/mx*(H-m.t-m.b),f=o.f||(v=>nd(v,1));let g='';
+  tks(0,mx).forEach(v=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${f(v)}</text>`);
+  o.x.forEach((l,i)=>{let acc=0;o.s.forEach(s=>{const v=s.v[i]||0;g+=`<rect x="${m.l+i*bw+bw*.2}" y="${y(acc+v)}" width="${bw*.6}" height="${Math.max(0,y(acc)-y(acc+v))}" fill="${s.c}"/>`;acc+=v});g+=`<text x="${m.l+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${l}</text>`});
+  el.innerHTML=`<svg role="img">${g}</svg>`}
+function scatC(el,o){const W=el.clientWidth,H=el.clientHeight,m={l:44,r:12,t:12,b:34},P=o.p.filter(p=>p.x!=null&&p.y!=null&&isFinite(p.x)&&isFinite(p.y)),xs=P.map(p=>p.x),ys=P.map(p=>p.y);if(!P.length){el.innerHTML='';return}
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const px=(x1-x0)*.06||1,py=(y1-y0)*.08||1;x0-=px;x1+=px;y0-=py;y1+=py;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let g='';
+  tks(y0,y1).forEach(v=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${o.yf(v)}</text>`);
+  tks(x0,x1).forEach(v=>g+=`<text x="${X(v)}" y="${H-18}" text-anchor="middle" font-size="10" fill="var(--mut)">${o.xf(v)}</text>`);
+  g+=`<text x="${(W+m.l)/2}" y="${H-3}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${o.xl}</text>`;
+  const n=P.length,mx_=sum(P,p=>p.x)/n,my_=sum(P,p=>p.y)/n,b=sum(P,p=>(p.x-mx_)*(p.y-my_))/(sum(P,p=>(p.x-mx_)**2)||1),a=my_-b*mx_;
+  P.forEach(p=>g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||3.2}" fill="${p.c||'var(--g)'}" fill-opacity="${p.op||.45}"/>`);
+  g+=`<line x1="${X(x0)}" y1="${Y(a+b*x0)}" x2="${X(x1)}" y2="${Y(a+b*x1)}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".6"/>`;
+  el.innerHTML=`<svg role="img">${g}</svg>`}
+const hbars=(rows,o={})=>{const mx=o.max||Math.max(...rows.map(r=>r.v||0))||1;return rows.map(r=>`<div class="row"><div class="tp"><span>${r.k}${r.sub?`<br><span class="mut sm">${r.sub}</span>`:''}</span><span><b class="${r.cls||''}">${r.txt}</b></span></div><div class="prog" style="position:relative"><i class="${r.bc||''}" style="width:${Math.max(1.5,Math.min(100,(r.v||0)/mx*100))}%"></i>${o.ref!=null?`<span style="position:absolute;left:${Math.min(100,o.ref/mx*100)}%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5"></span>`:''}</div></div>`).join('')};
+const vbars=(it,f)=>`<div style="display:flex;align-items:flex-end;gap:6px;height:150px">${(()=>{const mm=Math.max(...it.map(x=>x.v||0))||1;return it.map((x,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:10.5px;font-weight:600;color:${x.hl?'var(--g)':'var(--mut)'}">${f(x.v)}</span><div style="width:100%;max-width:42px;height:${Math.max(3,(x.v||0)/mm*105)}px;border-radius:8px;background:${x.hl?'var(--g)':'var(--tint)'}"></div><span style="font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase">${x.l}</span></div>`).join('')})()}</div>`;
+const MESY=k=>MES[+k.slice(5)-1]+'/'+k.slice(2,4);
+/* ---------- mortalidade: gráficos em andamento ---------- */
+function gAndamento(L){const G=grp(L,a=>a.nuc),N=Object.entries(G).map(([k,g])=>({k,m:pond(g,x=>x.mort),r:pond(g,x=>x.ref),n:g.length})).sort((a,b)=>b.m-a.m),mx=Math.max(...L.map(a=>a.idade));
+  const ids=[...Array(mx+1).keys()],cur=ids.map(i=>{const h=L.filter(a=>a.idade>=i);return h.length>=3?pond(h,a=>a.cum[i]):null});
+  const W=[...Array(Math.ceil((mx+1)/7)).keys()],wm=W.map(w=>{let mo=0,el=0,al=0;L.forEach(a=>{if(a.idade<w*7)return;for(let i=w*7;i<Math.min(a.idade+1,w*7+7);i++){mo+=a.dm[i]||0;el+=(a.dc[i]||0)-(a.dm[i]||0)}al+=a.aves});return[al?mo/al*100:0,al?el/al*100:0]});
+  const top=[...L].sort((a,b)=>b.mort-a.mort).slice(0,10);
+  return `<div class="sec" style="padding:16px 0"><h2>Mortalidade por núcleo<span class="mut sm" style="font-weight:400">traço = referência</span></h2>${N.map(r=>hbars([{k:esc(r.k),sub:`${r.n} lote${r.n>1?'s':''} · ref. ${fP(r.r)}`,v:r.m,txt:fP(r.m),cls:r.m>r.r?'dn':'',bc:r.m>r.r?'':'g'}],{max:Math.max(...N.map(z=>Math.max(z.m,z.r)))*1.05,ref:r.r})).join('')}</div>
+  <div class="sec" style="padding:16px 0"><h2>Mortalidade média por idade</h2>${plot('gmi',200,el=>lineC(el,{x:ids.map(i=>i),s:[{c:'var(--navy)',v:cur.map(v=>v==null?null:v*100)}],band:[ids.map(i=>D.ref.p25[i]!=null?D.ref.p25[i]*100:null),ids.map(i=>D.ref.p75[i]!=null?D.ref.p75[i]*100:null)],f:v=>nd(v,1)+'%',y0:1}),'Mortalidade média por idade — em andamento')}
+   ${leg([['var(--navy)','Lotes em andamento',1],['var(--tint)','Faixa normal dos fechados']])}<p class="mut sm" style="margin:6px 0 0">Acumulada, ponderada pelas aves, só nas idades com 3 lotes ou mais.</p></div>
+  <div class="sec" style="padding:16px 0"><h2>Natural × eliminada por semana</h2>${plot('gne',190,el=>stackC(el,{x:W.map(w=>(w+1)+'ª'),s:[{c:'var(--navy)',v:wm.map(x=>x[0])},{c:'#e2b64f',v:wm.map(x=>x[1])}],f:v=>nd(v,2)+'%'}),'Natural × eliminada por semana')}${leg([['var(--navy)','Morte natural'],['#e2b64f','Eliminada']])}<p class="mut sm" style="margin:6px 0 0">% das aves alojadas em cada semana de vida, somando os lotes que já passaram por ela.</p></div>
+  <div class="sec" style="padding:16px 0;border:0"><h2>Maiores mortalidades</h2>${hbars(top.map(a=>({k:`Aviário ${a.av} · ${esc(a.nuc)}`,sub:`${a.idade} dias · ref. ${fP(a.ref)}`,v:a.mort,txt:fP(a.mort),cls:a.st==='alto'?'dn':''})))}</div>`}
+/* ---------- mortalidade: gráficos fechados ---------- */
+let MNS=[];
+function gFechados(){const L=fechSel(MY),yrs=ANOS.map(y=>({l:y,v:pond(F.filter(x=>x.ano===y),x=>x.mort),hl:y===MY}));
+  const ys=Object.keys(D.fsem).sort(),curv=y=>{const T=D.fsem[y]||{};return [0,1,2,3,4,5].map(w=>{const t=Object.values(T).reduce((s,a)=>[s[0]+a[w][0],s[1]+a[w][1]],[0,0]);return t[1]?t[0]/t[1]*100:null})};
+  const yS=MY==='Tudo'?ys[ys.length-1]:String(MY),T=D.fsem[yS]||{},nk=Object.keys(T).sort();if(!MNS.length)MNS=nk.slice(0,2);
+  const curN=k=>T[k]?T[k].map(w=>w[1]?w[0]/w[1]*100:null):[];
+  const I=grp(L,x=>x.inc);
+  return `<div class="sec" style="padding:16px 0"><h2>Tendência por ano</h2>${vbars(yrs,v=>nd(v,2)+'%')}<p class="mut sm" style="margin:8px 0 0">Mortalidade + eliminação dos lotes fechados em cada ano.</p></div>
+  <div class="sec" style="padding:16px 0"><h2>Mortalidade por idade — empresa</h2>${plot('gfe',200,el=>lineC(el,{x:IDD.map(i=>i+'d'),s:[{c:'var(--navy)',v:curv(yS),pt:1}],band:[IDD.map(i=>D.ref.p25[i]*100),IDD.map(i=>D.ref.p75[i]*100)],f:v=>nd(v,1)+'%',y0:1}),'Mortalidade por idade — empresa')}${leg([['var(--navy)','Média dos lotes fechados de '+yS,1],['var(--tint)','Faixa normal (25% a 75% dos lotes)']])}<p class="mut sm" style="margin:6px 0 0">Acumulada por semana de vida. A base tem baixa diária completa só dos lotes fechados de ${yS}.</p></div>
+  <div class="sec" style="padding:16px 0"><h2>Comparar núcleos · ${yS}</h2><div class="chips" style="max-height:none;margin-bottom:10px">${nk.map(k=>`<button type="button" data-mns="${esc(k)}" aria-pressed="${MNS.includes(k)}">${esc(k)}</button>`).join('')}</div>
+   ${plot('gfn',200,el=>lineC(el,{x:IDD.map(i=>i+'d'),s:[{c:'var(--mut)',v:curv(yS),d:1,w:2},...MNS.map((k,i)=>({c:CS[i%CS.length],v:curN(k),pt:1}))],f:v=>nd(v,1)+'%',y0:1,nolast:1}),'Curva de mortalidade por núcleo')}${leg([['var(--mut)','Empresa',1],...MNS.map((k,i)=>[CS[i%CS.length],esc(k),1])])}</div>
+  <div class="sec" style="padding:16px 0"><h2>Mortalidade × GMD</h2>${plot('gfs',220,el=>scatC(el,{p:L.map(x=>({x:x.gmd,y:x.mort})),xf:v=>nd(v,0),yf:v=>nd(v,1)+'%',xl:'Ganho médio diário (g/dia)'}),'Mortalidade × ganho de peso')}<p class="mut sm" style="margin:6px 0 0">Cada ponto é um lote fechado em ${anoTxt(MY)}. A linha tracejada mostra a tendência.</p></div>
+  <div class="sec" style="padding:16px 0;border:0"><h2>Por incubatório</h2>${hbars(Object.entries(I).map(([k,v])=>({k:esc(k),sub:`${v.length} lotes`,v:pond(v,x=>x.mort),txt:nd(pond(v,x=>x.mort),2)+'%'})).sort((a,b)=>b.v-a.v))}</div>`}
+/* ---------- pesos: gráficos ---------- */
+function gPesos(){const cur=IDD.map(i=>{const h=A.filter(a=>a.pesos[i]);return h.length?pond(h,a=>a.pesos[i]):null}),meta=IDD.map(i=>{const h=A.filter(a=>a.pesos[i]);return h.length?pond(h,a=>stdAt(a.sx,a.cheg,i)):null});
+  const G=grp(A,a=>a.nuc),ks=Object.keys(G).sort();
+  const pend=A.filter(a=>IDD.some(i=>a.idade>=i+2&&!a.pesos[i])).map(a=>({a,f:IDD.filter(i=>a.idade>=i+2&&!a.pesos[i])}));
+  return `<div class="sec" style="padding:16px 0"><h2>Peso médio por idade</h2>${plot('gpi',200,el=>lineC(el,{x:IDD.map(i=>i+'d'),s:[{c:'var(--g)',v:cur,pt:1},{c:'var(--mut)',v:meta,d:1,w:2}],f:v=>v>=1000?nd(v/1000,1)+'kg':nd(v,0)+'g',y0:1}),'Evolução de peso por idade — em andamento')}${leg([['var(--g)','Lotes em andamento',1],['var(--mut)','Meta do standard',1]])}<p class="mut sm" style="margin:6px 0 0">Média ponderada das pesagens de cada idade e a meta correspondente (sexo e peso de chegada de cada lote).</p></div>
+  <div class="sec" style="padding:16px 0"><h2>Núcleos vs meta<span class="mut sm" style="font-weight:400">% atingido</span></h2><div class="gbox tbl"><table class="mx"><thead><tr><th>Núcleo</th>${IDD.map(i=>`<th>${i} d</th>`).join('')}</tr></thead><tbody>${ks.map(k=>`<tr><td>${esc(k)}</td>${IDD.map(i=>{const h=G[k].filter(a=>a.pesos[i]);if(!h.length)return '<td class="nd"></td>';const p=pond(h,a=>a.pesos[i]/stdAt(a.sx,a.cheg,i));return `<td class="${p<.95?'o':p>=1?'up':''}">${nd(p*100,0)}%</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="mut sm" style="margin:8px 0 0">Peso médio do núcleo dividido pela meta. Vermelho abaixo de 95%; verde acima de 100%.</p></div>
+  <div class="sec" style="padding:16px 0;border:0"><h2>Pesagens pendentes<span class="mut sm" style="font-weight:400">${pend.length}</span></h2>${pend.length?`<div class="gbox" style="padding:2px 12px">${pend.map(({a,f})=>`<div class="tx"><div class="ci" style="background:var(--card);color:var(--amber)">${ico('balanca')}</div><div class="t"><b>Aviário ${a.av} · ${esc(a.nuc)}</b><span>${a.idade} dias · falta pesagem de ${f.map(i=>i+'d').join(', ')}</span></div></div>`).join('')}</div>`:'<div class="empty">Nenhuma pesagem pendente.</div>'}<button class="btn gh" style="margin-top:12px" data-act="prev">Gerar relatório de pendências</button></div>`}
+let PHY=ANOS[ANOS.length-1],PNS=[],PRD='nuc',PRM='p';
+function gPesoHist(){const L=fechSel(PHY),yrs=ANOS.map(y=>({l:y,v:pond(F.filter(x=>x.ano===y),x=>x.peso),hl:y===PHY})),G=grp(L,x=>x.nuc),G2=grp(L,x=>PRD==='av'?x.nuc+' · Av. '+x.av:x[PRD]),rk=Object.entries(G2).map(([k,v])=>({k,p:pond(v,x=>x.peso),i:pond(v,x=>x.idade),g:pond(v,x=>x.gmd),n:v.length})).sort((a,b)=>PRM==='i'?a.i-b.i:b[PRM]-a[PRM]);
+  const FP2=FPS.filter(x=>PHY==='Tudo'||x.ano===+PHY),NG=grp(FP2,x=>x.nuc),nk=Object.keys(NG).sort();if(!PNS.length)PNS=nk.slice(0,2);
+  const cv=arr=>IDD.map(i=>{const h=arr.filter(x=>x.p[i]);return h.length?sum(h,x=>x.p[i]*x.al)/sum(h,x=>x.al):null});
+  const alc=IDD.map(i=>{const h=FP2.filter(x=>x.p[i]);return h.length?h.filter(x=>x.p[i]>=stdAt(x.sx,x.cheg,i)*.95).length/h.length:null});
+  return `<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(PHY),'phy')}<h2>Peso ao abate por ano</h2>${vbars(yrs,v=>nd(v,2))}<p class="mut sm" style="margin:8px 0 0">kg, média ponderada pelas aves abatidas.</p></div>
+  <div class="sec"><h2>Ranking de peso</h2><div class="seg" role="group">${[['nuc','Núcleo'],['av','Aviário'],['lin','Linhagem']].map(([v,l])=>`<button data-prd="${v}" aria-pressed="${PRD===v}">${l}</button>`).join('')}</div><div class="seg" role="group" style="margin:8px 0 12px">${[['p','Peso abate'],['g','GMD'],['i','Idade']].map(([v,l])=>`<button data-prm="${v}" aria-pressed="${PRM===v}">${l}</button>`).join('')}</div><div class="gbox tbl"><table><thead><tr><th>${{nuc:'Núcleo',av:'Aviário',lin:'Linhagem'}[PRD]}</th><th>GMD</th><th>Peso</th><th>Idade</th><th>Lotes</th></tr></thead><tbody>${rk.slice(0,PRD==='av'?40:99).map((r,i)=>`<tr><td><b class="pos ${i<3?'p1':''}">${i+1}º</b>${esc(r.k)}</td><td class="${PRM==='g'?'b':''}">${nd(r.g,1)}</td><td class="${PRM==='p'?'b':''}">${nd(r.p,3)} kg</td><td class="${PRM==='i'?'b':''}">${nd(r.i,1)} d</td><td>${r.n}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="sec"><h2>Curva de crescimento</h2><div class="chips" style="max-height:none;margin-bottom:10px">${nk.map(k=>`<button type="button" data-pns="${esc(k)}" aria-pressed="${PNS.includes(k)}">${esc(k)}</button>`).join('')}</div>
+   ${plot('gpc',210,el=>lineC(el,{x:IDD.map(i=>i+'d'),s:[{c:'var(--mut)',v:cv(FP2),d:1,w:2},...PNS.map((k,i)=>({c:CS[i%CS.length],v:cv(NG[k]||[]),pt:1}))],f:v=>v>=1000?nd(v/1000,1)+'kg':nd(v,0)+'g',y0:1,nolast:1}),'Curva de crescimento — núcleos')}${leg([['var(--mut)','Empresa',1],...PNS.map((k,i)=>[CS[i%CS.length],esc(k),1])])}<p class="mut sm" style="margin:6px 0 0">Peso médio nas pesagens semanais dos lotes fechados (${FP2.length} lotes com pesagem na base).</p></div>
+  <div class="sec" style="border:0"><h2>Alcance do standard</h2>${vbars(IDD.map((i,k)=>({l:i+'d',v:alc[k]==null?0:alc[k]*100,hl:k===IDD.length-1})),v=>nd(v,0)+'%')}<p class="mut sm" style="margin:8px 0 0">% dos lotes fechados que ficaram a no máximo 5% abaixo da meta em cada idade.</p></div>`}
+/* ---------- resultado: desempenho e por núcleo ---------- */
+function vResDes(){const L=fSel(),FP2=FPS.filter(x=>RY==='Tudo'||x.ano===+RY),cv=IDD.map(i=>{const h=FP2.filter(x=>x.p[i]);return h.length?sum(h,x=>x.p[i]*x.al)/sum(h,x=>x.al):null}),mt=IDD.map(i=>{const h=FP2.filter(x=>x.p[i]);return h.length?sum(h,x=>stdAt(x.sx,x.cheg,i)*x.al)/sum(h,x=>x.al):null});
+  const G=grp(L,x=>x.nuc),pr=Object.entries(G).map(([k,v])=>({k,r:pond(v,x=>x.peso)*1000,p:pond(v,x=>{const sx=SXK[x.sexo]||'X';return stdAt(sx,null,Math.round(x.idade))})})).sort((a,b)=>(b.r/b.p)-(a.r/a.p));
+  return `<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(RY),'ry')}<h2>Curva de crescimento</h2>${plot('grc',200,el=>lineC(el,{x:IDD.map(i=>i+'d'),s:[{c:'var(--g)',v:cv,pt:1},{c:'var(--mut)',v:mt,d:1,w:2}],f:v=>v>=1000?nd(v/1000,1)+'kg':nd(v,0)+'g',y0:1}),'Curva de crescimento')}${leg([['var(--g)','Peso real',1],['var(--mut)','Meta do standard',1]])}</div>
+  <div class="sec"><h2>Previsto × real no abate</h2><div class="gbox tbl"><table><thead><tr><th>Núcleo</th><th>Previsto</th><th>Real</th><th>Dif.</th></tr></thead><tbody>${pr.map(x=>{const d=x.r/x.p-1;return `<tr><td>${esc(x.k)}</td><td>${n0(x.p)} g</td><td><b>${n0(x.r)} g</b></td><td class="${d<-.03?'o':d>0?'up':''}">${d>0?'+':''}${nd(d*100,1)}%</td></tr>`}).join('')}</tbody></table></div><p class="mut sm" style="margin:8px 0 0">Previsto = meta do standard na idade de abate (pinto de 43 g). Real = peso médio abatido.</p></div>
+  <div class="sec" style="border:0"><h2>Eficiência: CA × FP</h2>${plot('gre',230,el=>scatC(el,{p:L.map(x=>({x:x.ca,y:x.fp})),xf:v=>nd(v,2),yf:v=>nd(v,0),xl:'Conversão alimentar'}),'Eficiência: CA × FP')}<p class="mut sm" style="margin:6px 0 0">Cada ponto é um lote. Quanto mais à esquerda (CA menor) e mais alto (FP maior), melhor.</p></div>`}
+const RNO=new Set();
+const KP=[['FP',x=>x.fp,1],['GMD',x=>x.gmd,1],['CA',x=>x.ca,3],['IEP',x=>x.iep,0],['Mort.%',x=>x.mort,2],['Peso',x=>x.peso,3],['Idade',x=>x.idade,1],['Cond.%',x=>x.cond,2]];
+function vResNuc(){const L=fSel(),G=grp(L,x=>x.nuc),ks=Object.keys(G).sort((a,b)=>pond(G[b],x=>x.fp)-pond(G[a],x=>x.fp)),em=pond(L,x=>x.fp);
+  const linha=(lab,arr,cls)=>`<tr class="${cls||''}"><td>${lab}</td>${KP.map(([n,f,d],i)=>{const v=pond(arr,f),e=pond(L,f);const bad=i===0||i===1||i===3||i===5?v<e:i===6?false:v>e;return `<td class="${cls?'':bad?'o':'up'}">${nd(v,d)}</td>`}).join('')}<td>${arr.length}</td></tr>`;
+  return `<div class="sec" style="padding-top:12px">${mpick('Ano de abate',anoTxt(RY),'ry')}<p class="mut sm" style="margin:0 0 8px">Média de cada indicador por aviário, para o técnico ver o resultado do próprio núcleo e compartilhar. Use o filtro (topo) para rodada, linhagem, sexo…</p><div style="display:flex;justify-content:flex-end;margin:0 0 8px"><button class="lk" data-act="rnall">${RNO.size?'Recolher todos':'Expandir todos'}</button></div>
+  ${ks.map(k=>{const g=G[k],op=RNO.has(k),fp=pond(g,x=>x.fp),R=grp(g,x=>x.rod),AV=grp(g,x=>x.av);return `<button class="grp" data-rno="${esc(k)}" aria-expanded="${op}"><span class="t"><b>${esc(k)}</b><span>${g.length} lotes · CA ${nd(pond(g,x=>x.ca),3)} · mort. ${nd(pond(g,x=>x.mort),2)}%</span></span><span class="v ${fp<em?'dn':''}">${nd(fp)}<small>FP · empresa ${nd(em)}</small></span><span class="cv" style="transform:rotate(${op?90:0}deg)">${ico('chev')}</span></button>`+
+   (op?`<div class="gin"><div class="lbl" style="margin:4px 0 6px">Por aviário</div><div class="gbox tbl"><table><thead><tr><th>Aviário</th>${KP.map(k=>`<th>${k[0]}</th>`).join('')}<th>Lotes</th></tr></thead><tbody>${Object.keys(AV).map(Number).sort((a,b)=>a-b).map(a=>linha('Av. '+a,AV[a])).join('')}${linha('Núcleo',g,'gt')}</tbody></table></div>
+    <div class="lbl" style="margin:12px 0 6px">Por rodada</div><div class="gbox tbl"><table><thead><tr><th>Rodada</th>${KP.map(k=>`<th>${k[0]}</th>`).join('')}<th>Lotes</th></tr></thead><tbody>${Object.keys(R).sort((a,b)=>a-b).map(r=>linha(r+'ª',R[r])).join('')}</tbody></table></div>
+    <p class="mut sm" style="margin:6px 0 0">Verde = melhor que a média da empresa; vermelho = pior. Toque em "Lotes" (aba) para ver lote a lote.</p>
+    <button class="btn gh" style="margin:10px 0 12px" data-wan="${esc(k)}">Compartilhar ${esc(k)} no WhatsApp</button></div>`:'')}).join('')}</div>`}
+function vResMap(){const st=MPS,ab=st!=='f',fe=st!=='a',LF2=fe?fSel():[],LA=ab?A:[],nucs=[...new Set([...LF2.map(x=>x.nuc),...LA.map(x=>x.nuc)])].sort(),rods=[...new Set([...LF2.map(x=>x.rod),...LA.map(x=>x.rod)])].filter(x=>x!=null).sort((a,b)=>a-b);
+  const all=nucs.every(k=>MPO.has(k));
+  const cel=(nu,av,r)=>{const f=LF2.find(x=>x.nuc===nu&&x.av===av&&x.rod===r),a=LA.find(x=>x.nuc===nu&&x.av===av&&x.rod===r);
+    if(a)return `<td data-lote="${esc(a.lote)}" class="${a.st==='alto'?'o':''}" style="cursor:pointer"><i>${nd(a.mort*100,2)}</i><small class="dd">${a.idade} d</small></td>`;
+    if(f)return `<td data-fech="${esc(f.lote)}" class="${f.mort>META.mort?'o':''}" style="cursor:pointer">${nd(f.mort,2)}<small class="dd">${nd(f.idade,0)} d</small></td>`;return '<td class="nd"></td>'};
+  return `<div class="sec" style="padding-top:12px"><div class="seg" role="group" style="margin-bottom:10px">${[['f','Fechados'],['a','Em andamento'],['t','Todos']].map(([v,l])=>`<button data-mps="${v}" aria-pressed="${MPS===v}">${l}</button>`).join('')}</div>${fe?mpick('Ano de abate',anoTxt(RY),'ry'):''}
+   <div style="display:flex;justify-content:flex-end;margin:4px 0 6px"><button class="lk" data-act="mpall">${all?'Recolher todos':'Expandir todos'}</button></div>
+   <div class="gbox tbl"><table class="mx mp mxl"><thead><tr><th>Núcleo › aviário</th>${rods.map(r=>`<th>${r}ª rod.</th>`).join('')}</tr></thead><tbody>${nucs.map(k=>{const op=MPO.has(k),avs=[...new Set([...LF2,...LA].filter(x=>x.nuc===k).map(x=>x.av))].sort((a,b)=>a-b);
+     return `<tr class="gt" data-mpo="${esc(k)}" style="cursor:pointer"><td><span style="display:inline-block;transform:rotate(${op?90:0}deg);margin-right:4px;color:var(--mut)">›</span>${esc(k)} <span class="mut sm">${avs.length} av.</span></td>${rods.map(r=>{const z=[...LF2.filter(x=>x.nuc===k&&x.rod===r)];return `<td>${z.length?nd(pond(z,x=>x.mort),2):''}</td>`}).join('')}</tr>`+(op?avs.map(av=>`<tr><td style="padding-left:22px">Av. ${av}</td>${rods.map(r=>cel(k,av,r)).join('')}</tr>`).join(''):'')}).join('')}</tbody></table></div>
+   <p class="mut sm" style="margin:8px 0 0">Uma linha por aviário e uma coluna por rodada: mortalidade + eliminação (%) e a idade. Em itálico = lote em andamento (acumulada até hoje). Vermelho = acima da meta (${nd(META.mort,1)}%) ou acima da faixa. Toque numa célula para abrir o lote.</p></div>`}
+/* ---------- condenas: gráficos extras ---------- */
+function gCondGeral(L){const yrs=ANOS.map(y=>{const z=C.filter(x=>x.ano===y);return{l:y,v:z.length?sum(z,x=>x.pc)/sum(z,x=>x.peso)*100:0,hl:y===CY}}),M=grp(L,x=>x.abate.slice(0,7)),mk=Object.keys(M).sort(),mv=mk.map(k=>sum(M[k],x=>x.pc)/sum(M[k],x=>x.peso)*100),I=grp(L,x=>x.inc);
+  return `<div class="sec"><h2>Evolução por ano</h2>${vbars(yrs,v=>nd(v,2)+'%')}</div>
+  <div class="sec"><h2>Evolução mensal</h2>${plot('gcm',190,el=>lineC(el,{x:mk.map(MESY),s:[{c:'var(--g)',v:mv,pt:mk.length<=14}],f:v=>nd(v,1)+'%',ref:sum(L,x=>x.pc)/sum(L,x=>x.peso)*100}),'Evolução mensal da condena')}${leg([['var(--g)','% condena no mês',1],['var(--ink)','média do período',1]])}</div>
+  <div class="sec"><h2>Por incubatório</h2>${hbars(Object.entries(I).map(([k,v])=>({k:esc(k),sub:`${v.length} abates`,v:sum(v,x=>x.pc)/sum(v,x=>x.peso),txt:fP(sum(v,x=>x.pc)/sum(v,x=>x.peso))})).sort((a,b)=>b.v-a.v))}</div>`}
+function gCausasMes(ce){const top=ce.slice(0,4).map(c=>c[0]),ms=Object.keys(D.causas).filter(m=>CY==='Tudo'||+m.slice(0,4)===+CY).sort(),tt=ms.map(m=>sum(Object.values(D.causas[m]),v=>v));
+  return `<div class="sec"><h2>Evolução mensal por tipo</h2>${plot('gct',210,el=>lineC(el,{x:ms.map(MESY),s:top.map((k,i)=>({c:CC[i],v:ms.map((m,j)=>tt[j]?(D.causas[m][k]||0)/tt[j]*100:null),pt:ms.length<=14})),f:v=>nd(v,0)+'%',y0:1,nolast:1}),'Evolução mensal por tipo de condena')}${leg(top.map((k,i)=>[CC[i],esc(k),1]))}<p class="mut sm" style="margin:6px 0 0">% de cada causa no peso condenado do mês.</p></div>`}
+function gCalosDia(L,de){return `<div class="sec"><h2>Descarte por dia</h2>${plot('gcd',190,el=>lineC(el,{x:L.map(x=>x.data.slice(8)+'/'+x.data.slice(5,7)),s:[{c:'var(--g)',v:L.map(x=>x.descarteReal*100)}],f:v=>nd(v,0)+'%',ref:de*100,y0:1}),'% descarte por calo de pé — diário')}${leg([['var(--g)','% descarte no abate',1],['var(--ink)','média do período',1]])}</div>`}
+/* ---------- funcionários: cobertura ---------- */
+function gCobertura(){const G=grp(PO,p=>nucN(p.nucleo)),ks=Object.keys(G).sort();
+  return `<div class="sec" style="padding:4px 0 14px;border:0"><h2>Cobertura por núcleo</h2>${ks.map(k=>{const g=G[k],gr=g.filter(p=>p.granjeiro).length,aj=g.filter(p=>p.ajudante).length,t=g.length*2;return `<div style="display:grid;grid-template-columns:92px 1fr 40px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0"><span>${esc(k)}</span><div style="display:flex;height:10px;border-radius:9px;overflow:hidden;background:light-dark(#fde9ea,#3a1a1e)"><i style="width:${gr/t*100}%;background:var(--navy)"></i><i style="width:${aj/t*100}%;background:#8b9bb4"></i></div><span class="sm" style="text-align:right">${gr+aj}/${t}</span></div>`}).join('')}
+   ${leg([['var(--navy)','Granjeiros'],['#8b9bb4','Ajudantes'],['light-dark(#fde9ea,#3a1a1e)','Vagas']])}</div>`}
+/* ---------- uniformidade: mês e rodada ---------- */
+function gUnif(){const ms=[...new Set(U.map(x=>x.aloj.slice(0,7)))].sort().slice(-12),I=grp(U,x=>x.inc),ik=Object.keys(I).sort(),R=grp(U,x=>x.rod),rk=Object.keys(R).sort((a,b)=>a-b);
+  return `<div class="sec"><h2>Incubatório × mês</h2>${plot('gum',200,el=>lineC(el,{x:ms.map(MESY),s:ik.map((k,i)=>({c:CS[i],v:ms.map(m=>{const z=I[k].filter(x=>x.aloj.startsWith(m));return z.length?pond(z,x=>x.u)*100:null}),pt:1})),f:v=>nd(v,0)+'%',ref:80,nolast:1}),'Uniformidade — incubatório × mês')}${leg([...ik.map((k,i)=>[CS[i],esc(k),1]),['var(--ink)','meta 80%',1]])}</div>
+  <div class="sec"><h2>Por rodada</h2>${vbars(rk.map(r=>({l:r+'ª',v:pond(R[r],x=>x.u)*100,hl:pond(R[r],x=>x.u)<.8})),v=>nd(v,1)+'%')}<p class="mut sm" style="margin:8px 0 0">Uniformidade ponderada por rodada. Em destaque as rodadas abaixo da meta.</p></div>`}
+
+/* ---------- filtros ---------- */
+const FBASE={lotes:()=>A0.concat(F0),pesos:()=>A0,resultado:()=>F0,condenas:()=>C0,unif:()=>U0};
+function openFiltro(){const m=cur,dims=FD[m],base=FBASE[m](),sel=JSON.parse(JSON.stringify(FIL[m]||{}));
+  const vals=k=>[...new Set(base.map(x=>x[k]).filter(v=>v!=null&&v!==''))].map(String).sort((a,b)=>isNaN(a)||isNaN(b)?a.localeCompare(b):a-b);
+  sheet('Filtrar',`<div class="bd">${dims.map(([k,l])=>`<div class="fld">${l}<div class="chips" style="max-height:none">${vals(k).map(v=>`<button type="button" data-fk="${k}" data-fv2="${esc(v)}" aria-pressed="${(sel[k]||[]).includes(v)}">${k==='rod'?v+'ª':esc(v)}</button>`).join('')}</div></div>`).join('')}
+   <div class="g2"><button class="btn gh" type="button" id="fclr">Limpar</button><button class="btn" type="button" id="fok">Aplicar</button></div><p class="mut sm" style="margin:0">Sem nada marcado num grupo = todos. O filtro vale para todas as abas do módulo.</p></div>`,sh=>{
+   sh.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv2,a=sel[k]=sel[k]||[],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.setAttribute('aria-pressed',i<0)});
+   sh.querySelector('#fclr').onclick=()=>{delete FIL[m];closeSheet();render()};sh.querySelector('#fok').onclick=()=>{FIL[m]=sel;closeSheet();render();scrollTo(0,0)}})}
+/* ---------- compartilhar / exportar ---------- */
+const csvN=v=>typeof v==='number'?String(Math.round(v*10000)/10000).replace('.',','):'"'+String(v??'').replace(/"/g,'""')+'"';
+function csvDe(){const m=cur;const T={lotes:()=>[['Núcleo','Aviário','Lote','Sexo','Idade','Aves','Mortalidade %','Referência %','Situação'],...A.map(a=>[a.nuc,a.av,a.lote,a.sexo,a.idade,a.aves,a.mort*100,a.ref*100,ST[a.st][0]])],
+  pesos:()=>[['Núcleo','Aviário','Sexo','Pinto (g)',...IDD.map(i=>i+' d (g)'),...IDD.map(i=>'Meta '+i+' d')],...A.map(a=>[a.nuc,a.av,a.sexo,a.cheg||'',...IDD.map(i=>a.pesos[i]||''),...IDD.map(i=>stdAt(a.sx,a.cheg,i))])],
+  resultado:()=>[['Lote','Núcleo','Aviário','Ano','Rodada','Abate','Sexo','Incubatório','Linhagem','FP','CA','GMD','IEP','Peso kg','Idade','Mort %','Cond %','Aves'],...fSel().map(x=>[x.lote,x.nuc,x.av,x.ano,x.rod,x.abate,x.sexo,x.inc,x.lin,x.fp,x.ca,x.gmd,x.iep,x.peso,x.idade,x.mort,x.cond,x.aves])],
+  condenas:()=>[['Núcleo','Aviário','Abate','Ano','Rodada','Incubatório','Peso abatido kg','Peso condenado kg','% condena','Aves'],...C.map(x=>[x.nuc,x.av,x.abate,x.ano,x.rod,x.inc,x.peso,x.pc,x.pc/x.peso*100,x.aves])],
+  unif:()=>[['Núcleo','Aviário','Incubatório','Alojamento','Rodada','Aves','Uniformidade %','Peso pinto g','Conferir'],...U.map(x=>[x.nuc,x.av,x.inc,x.aloj,x.rod,x.aves,x.u*100,x.peso,x.al?'sim':''])],
+  func:()=>[['Nome','Cargo','Núcleo','Admissão','Situação','Empresa'],...PE.map(p=>[tc(p.nome),tc(p.cargo),nucN(p.nucleo),p.admissao,p.situacao,p.empresa])],
+  solar:()=>[['Usina','Galpões',...SO.dias.map(d=>d+' gerado'),'Mês gerado','Mês estimativa'],...SO.usinas.map(u=>[u.u,u.g,...u.p.map(v=>v??''),u.mp,u.me])],
+  reg:()=>[['Registro'],...EXR[RT].map(r=>[r.join(' · ')])]}[m];if(!T)return;
+  const rows=T(),txt='\ufeff'+rows.map(r=>r.map(csvN).join(';')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=`zootecnico_${m}_${D.hoje}.csv`;document.body.appendChild(a);a.click();a.remove();toast('Planilha baixada ('+(rows.length-1)+' linhas)')}
+function resumo(){const m=cur,dt=dBR(D.hoje),L=[];
+  if(m==='lotes'){const mo=pond(A,x=>x.mort),rf=pond(A,x=>x.ref),al=A.filter(a=>a.st==='alto').sort((a,b)=>b.desvio-a.desvio);L.push(`*Mortalidade · lotes em andamento* (${dt})`,`Média: ${fP(mo)} (ref. ${fP(rf)}) · ${A.length} lotes`,`Acima da faixa: ${al.length}`,...al.slice(0,8).map(a=>`• Av. ${a.av} ${a.nuc} — ${fP(a.mort)} aos ${a.idade} d (ref. ${fP(a.ref)})`))}
+  else if(m==='pesos'){const P=A.filter(a=>a.peso&&a.pesoRef).map(a=>({...a,d:a.peso/a.pesoRef-1})).sort((a,b)=>a.d-b.d);L.push(`*Pesos · lotes em andamento* (${dt})`,`Média vs standard: ${nd(pond(P,x=>x.d)*100,1)}%`,`Mais de 5% abaixo: ${P.filter(x=>x.d<-.05).length} de ${P.length}`,...P.slice(0,8).map(a=>`• Av. ${a.av} ${a.nuc} — ${n0(a.peso)} g aos ${a.pesoIdade} d (meta ${n0(a.pesoRef)} g, ${nd(a.d*100,1)}%)`))}
+  else if(m==='resultado'){const Q=fSel();L.push(`*Resultado zootécnico · ${anoTxt(RY)}*`,`FP ${nd(pond(Q,x=>x.fp))} (meta ${META.fp}) · CA ${nd(pond(Q,x=>x.ca),3)} · GMD ${nd(pond(Q,x=>x.gmd),1)}`,`Mortalidade ${nd(pond(Q,x=>x.mort),2)}% · Condenas ${nd(pond(Q,x=>x.cond),2)}% · ${Q.length} lotes`)}
+  else if(m==='condenas'){const Q=CY==='Tudo'?C:C.filter(x=>x.ano===+CY);L.push(`*Condenas · ${anoTxt(CY)}*`,`${fP(sum(Q,x=>x.pc)/sum(Q,x=>x.peso),2)} do peso abatido (meta até ${nd(META.cond,1)}%)`,`${nd(sum(Q,x=>x.pc)/1000,1)} t condenadas em ${Q.length} abates`)}
+  else if(m==='unif'){L.push(`*Uniformidade de pintinhos*`,`${fP(pond(U,x=>x.u),1)} ponderada (meta ${META.unif}%) · ${U.length} lotes`)}
+  else if(m==='solar'){const su=suAt(SI),tp=sum(su,u=>u.p[SI]),te=sum(su.filter(u=>u.p[SI]!=null),u=>u.e[SI]),al=su.filter(u=>u.st!=='ok');L.push(`*Energia solar · ${dBR(SO.dias[SI])}*`,`${fP(tp/te,0)} da estimativa (${n0(tp)} kWh)`,`Usinas com alerta: ${al.length}`,...al.map(u=>`• ${u.u} — ${u.r==null?'sem dado':fP(u.r,0)}`))}
+  else if(m==='func'){const sl=PO.length*2,fl=sum(PO,p=>(p.granjeiro?1:0)+(p.ajudante?1:0));L.push(`*Quadro de funcionários*`,`Cobertura ${fP(fl/sl,1)} · ${sl-fl} vagas · ${PE.length} pessoas ativas`)}
+  else L.push('*Zootécnico Qualitti*');
+  return L.join('\n')}
+function openShare(){sheet('Compartilhar e exportar',`<div class="bd" style="gap:0">
+   <button class="set" data-sh="wa"><div class="ci" style="background:var(--p-div);color:#25a244">${ico('share')}</div><div class="t"><b>Enviar resumo no WhatsApp</b><span>Texto curto com os números desta tela</span></div>${ico('chev')}</button>
+   <button class="set" data-sh="xls"><div class="ci" style="background:var(--p-rec);color:#1f8fb3">${ico('tabela')}</div><div class="t"><b>Exportar para Excel</b><span>Planilha com os dados filtrados</span></div>${ico('chev')}</button>
+   <button class="set" data-sh="pdf" style="border:0"><div class="ci" style="background:var(--tint);color:var(--g)">${ico('prancheta')}</div><div class="t"><b>Imprimir ou salvar PDF</b><span>Usa a impressão do aparelho</span></div>${ico('chev')}</button>
+   <div class="prev" style="margin-top:10px;white-space:pre-line;font-size:12.5px">${esc(resumo())}</div></div>`,sh=>{sh.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const t=b.dataset.sh;closeSheet();if(t==='wa')window.open('https://wa.me/?text='+encodeURIComponent(resumo()),'_blank');else if(t==='xls')csvDe();else setTimeout(()=>print(),200)})})}
+/* ---------- login (prévia) ---------- */
+function showLogin(){$('login').hidden=false;$('espera').hidden=true}
+function initLogin(){const f=$('lgf'),E=$('lg_e'),P=$('lg_p'),er=$('lg_err'),ok=$('lg_ok');const msg=(t,g)=>{er.hidden=!!g||!t;ok.hidden=!g;(g?ok:er).textContent=t};
+  const val=()=>{const e=E.value.trim(),p=P.value;if(!/^\S+@\S+\.\S+$/.test(e)){msg('Digite um e-mail válido.');return null}if(p.length<6){msg('A senha precisa ter pelo menos 6 caracteres.');return null}return e};
+  f.onsubmit=ev=>{ev.preventDefault();if(!val())return;msg('');$('login').hidden=true;try{sessionStorage.setItem('qz-pv-in','1')}catch(e){};toast('Bem-vindo!')};
+  $('lg_up').onclick=()=>{if(!val())return;$('login').hidden=true;$('espera').hidden=false};
+  $('lg_fg').onclick=()=>{if(!/^\S+@\S+\.\S+$/.test(E.value.trim()))return msg('Digite seu e-mail acima primeiro.');msg('Enviamos um link para redefinir a senha.',1)};
+  $('esp_sair').onclick=showLogin;let ss=null;try{ss=sessionStorage.getItem('qz-pv-in')}catch(e){}if(!ss&&location.hash!=='#app')showLogin()}
+/* ---------- menu ---------- */
+const MODS=[['lotes','pulso','Mortalidade'],['pesos','balanca','Pesos'],['condenas','escudo','Condenas'],['resultado','barras','Resultado'],['unif','alvo','Uniformidade'],['func','pessoas','Funcionários'],['solar','sol','Energia solar'],['reg','prancheta','Registros'],['prod','pacote','Produtos'],['admin','ajustes','Administração']];
+V.menu=()=>top('Menu',EMAIL,back)+[['Produção',['lotes','pesos','unif','resultado','condenas']],['Gestão',['func','solar','reg','prod']],['Sistema',['admin']]].map(([t,ks])=>[t,ks.filter(canSee)]).filter(x=>x[1].length).map(([t,ks])=>`<div class="sec"><h2>${t}</h2><div class="menu">${ks.map(k=>MODS.find(m=>m[0]===k)).map(([g,i,l])=>`<button class="mt" data-go="${g}">${ico(i)}${l}</button>`).join('')}</div></div>`).join('')+`
+  <div class="sec" style="border:0"><h2>Conta</h2>${REAL?`<button class="set" data-act="classic"><div class="ci" style="background:var(--p-guard);color:#c99a2e">${ico('back')}</div><div class="t"><b>Versão anterior</b><span>Abre o painel antigo para comparar ou lançar dados</span></div>${ico('chev')}</button>`:''}
+   <button class="set" data-act="perfil"><div class="ci" style="background:var(--tint);color:var(--g);overflow:hidden;border-radius:50%">${PF.foto?`<img src="${PF.foto}" alt="" style="width:100%;height:100%;object-fit:cover">`:ico('user')}</div><div class="t"><b>${esc(nome())}</b><span>Foto e nome de exibição</span></div>${ico('chev')}</button>
+   <div class="set" style="cursor:default"><div class="ci" style="background:var(--soft)">${ico('refresh')}</div><div class="t"><b>Dados</b><span>${ATT.replace('Atualizado','Atualizados em')}</span></div></div>
+   <button class="btn dg" style="margin-top:12px;border:1px solid var(--line)" data-act="sair">Sair da conta</button></div>`;
+function openPerfil(){sheet('Seu perfil',`<div class="bd" style="justify-items:center;text-align:center"><button type="button" id="pfAv" style="width:96px;height:96px;border-radius:50%;border:0;background:var(--tint);color:var(--g);font-size:30px;font-weight:600;overflow:hidden;padding:0">${PF.foto?`<img src="${PF.foto}" alt="" style="width:100%;height:100%;object-fit:cover">`:ini()}</button>
+  <div><b style="font-size:17px">${esc(nome())}</b><div class="mut sm">${EMAIL}</div></div>
+  <div class="g2" style="width:100%"><label class="btn gh" style="display:grid;place-items:center;cursor:pointer">Trocar foto<input type="file" id="pfArq" accept="image/*" hidden></label><button class="btn gh" type="button" id="pfRm" ${PF.foto?'':'disabled style="opacity:.5"'}>Remover foto</button></div>
+  <label class="fld" style="width:100%;text-align:left">Nome de exibição<input class="in" id="pfNome" maxlength="40" value="${esc(nome())}"></label>
+  <button class="btn" id="pfOk">Salvar</button><p class="mut sm" style="margin:0">A foto aparece no topo do painel em qualquer aparelho em que você entrar.</p></div>`,sh=>{
+  sh.querySelector('#pfAv').onclick=()=>sh.querySelector('#pfArq').click();
+  sh.querySelector('#pfArq').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{PF.foto=await reduzir(f);salvaPF();closeSheet();render(1);openPerfil();toast('Foto atualizada')}catch(x){toast('Não consegui ler essa imagem')}};
+  sh.querySelector('#pfRm').onclick=()=>{delete PF.foto;salvaPF();closeSheet();render(1);toast('Foto removida')};
+  sh.querySelector('#pfOk').onclick=()=>{const v=sh.querySelector('#pfNome').value.trim();PF.nome=v||undefined;salvaPF();closeSheet();render(1);toast('Perfil salvo')}})}
+/* ---------- folhas, toast, navegação ---------- */
+let lastFocus=null;
+function sheet(title,html,mount){lastFocus=document.activeElement;$('sheet').innerHTML=`<div class="sh"><button class="ib" data-close aria-label="Fechar">${ico('x')}</button><b>${title}</b><span></span></div>`+html;$('bg').hidden=false;document.body.style.overflow='hidden';mount&&mount($('sheet'))}
+function closeSheet(){$('bg').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
+$('bg').addEventListener('click',e=>{if(e.target.id==='bg'||e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bg').hidden)closeSheet()});
+let tT;function toast(msg){$('tmsg').textContent=msg;$('tundo').hidden=true;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,3500)}
+function applyVis(){document.querySelectorAll('.nav [data-go]').forEach(b=>{if(!canSee(b.dataset.go))b.style.display='none'})}
+const VIEWS=['inicio','lotes','resultado','condenas','unif','pesos','menu','func','solar','reg','prod','admin'];let cur='inicio';
+function render(keep){draws.splice(0).forEach(r=>r.disconnect());cur=VIEWS.includes(location.hash.slice(1))&&canSee(location.hash.slice(1))?location.hash.slice(1):'inicio';applyFil(FD[cur]?cur:null);
+  const navOf={unif:'inicio',pesos:'lotes',func:'menu',solar:'menu',reg:'menu',prod:'menu',admin:'menu'}[cur]||cur;document.querySelectorAll('.nav [data-go]').forEach(b=>b.dataset.go===navOf?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const y=scrollY;$('view').innerHTML=V[cur]();
+  if(cur==='inicio')chart($('cb'),drawBaixas);if(cur==='lotes')TB.lotes==='a'?lList():hList();if(cur==='resultado'){if(TB.res==='g')chart($('cfp'),drawFP);if(TB.res==='l')rlList()}if(cur==='unif'&&TB.unif==='l')uList();if(cur==='pesos')pList();if(cur==='func')fList();if(cur==='solar')chart($('csol'),drawSol);if(cur==='prod')xList();
+  flush();if(keep)scrollTo(0,y)}
+const go=v=>{if(location.hash==='#'+v)render();else location.hash=v;scrollTo(0,0)};
+window.addEventListener('hashchange',()=>render());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-act],[data-lote],[data-lf],[data-ry],[data-rd],[data-cy],[data-grp],[data-lm],[data-pf],[data-mu],[data-pm],[data-fm],[data-fg],[data-fc],[data-rt],[data-at],[data-tb],[data-my],[data-sd],[data-hg],[data-fech],[data-rls],[data-rm],[data-uf],[data-sxv],[data-posto],[data-exp],[data-mns],[data-pns],[data-phy],[data-rno],[data-mcl],[data-mw],[data-hm],[data-cmx],[data-pcl],[data-rkm],[data-fpv],[data-prd],[data-prm],[data-mt],[data-fv],[data-ferias],[data-usina],[data-frm],[data-rgm],[data-mxg],[data-mxo],[data-mps],[data-mpo],[data-wan]');if(!b||b.closest('#sheet'))return;
+  const ds=b.dataset;
+  if(ds.mxg){MXG=ds.mxg;return render(1)}if(ds.mxo){MXO.has(ds.mxo)?MXO.delete(ds.mxo):MXO.add(ds.mxo);return render(1)}if(ds.mps){MPS=ds.mps;return render(1)}if(ds.mpo){MPO.has(ds.mpo)?MPO.delete(ds.mpo):MPO.add(ds.mpo);return render(1)}
+  if(ds.wan){const g=fSel().filter(x=>x.nuc===ds.wan),AV=grp(g,x=>x.av);const t=[`*${ds.wan} · resultado ${anoTxt(RY)}*`,`FP ${nd(pond(g,x=>x.fp))} · CA ${nd(pond(g,x=>x.ca),3)} · GMD ${nd(pond(g,x=>x.gmd),1)} · Mort. ${nd(pond(g,x=>x.mort),2)}% · ${g.length} lotes`,...Object.keys(AV).sort((a,b)=>a-b).map(a=>`• Av. ${a}: FP ${nd(pond(AV[a],x=>x.fp))} · CA ${nd(pond(AV[a],x=>x.ca),3)} · Mort. ${nd(pond(AV[a],x=>x.mort),2)}%`)].join('\n');return window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+  if(ds.rkm){RKM=ds.rkm;return render(1)}if(ds.fpv){FPV=ds.fpv;return render(1)}if(ds.prd){PRD=ds.prd;return render(1)}if(ds.prm){PRM=ds.prm;return render(1)}
+  if(ds.mt){MT=ds.mt;return lList()}if(ds.fv){FQ.v=ds.fv;return fList()}if(ds.ferias)return openFerias(ds.ferias);if(ds.usina)return openUsina(ds.usina);if(ds.rgm)return (REAL?(REGM=Math.max(0,Math.min(REGMS().length-1,REGM+ +ds.rgm)),render(1)):toast('Prévia: só o mês atual tem exemplos'));
+  if(ds.frm){const[k,v]=ds.frm.split('|');FIL[cur][k]=FIL[cur][k].filter(x=>x!==v);return render(1)}
+  if(ds.exp){const[fn,t]=EXQ[ds.exp]||[];if(!fn)return;return sheet(esc(t||'Gráfico'),`<div class="bd"><div class="fig" id="xbig" style="height:${Math.min(innerHeight*.62,480)}px"></div><p class="mut sm" style="margin:0">Gire o celular para ver maior.</p></div>`,()=>requestAnimationFrame(()=>chart($('xbig'),fn)))}
+  if(ds.mns){const k=ds.mns;MNS=MNS.includes(k)?MNS.filter(x=>x!==k):[...MNS,k].slice(-4);return hList()}
+  if(ds.pns){const k=ds.pns;PNS=PNS.includes(k)?PNS.filter(x=>x!==k):[...PNS,k].slice(-4);return render(1)}
+  if(ds.phy){PHY=stepY(PHY,+ds.phy);return render(1)}if(ds.rno){RNO.has(ds.rno)?RNO.delete(ds.rno):RNO.add(ds.rno);return render(1)}
+  if(ds.mcl){MCL.has(ds.mcl)?MCL.delete(ds.mcl):MCL.add(ds.mcl);return lList()}if(ds.mw){MW=ds.mw;return lList()}
+  if(ds.hm){HM=ds.hm;return render(1)}if(ds.cmx){CMX=ds.cmx;return render(1)}if(ds.pcl){PCL.has(ds.pcl)?PCL.delete(ds.pcl):PCL.add(ds.pcl);return pList()}
+  if(ds.tb){const[k,v]=ds.tb.split(':');TB[k]=v;if(ds.uf!=null)UF=ds.uf;render();return scrollTo(0,0)}
+  if(ds.my){MY=stepY(MY,+ds.my);return render(1)}if(ds.ry){RY=stepY(RY,+ds.ry);return render(1)}if(ds.cy){CY=stepY(CY,+ds.cy);return render(1)}if(ds.sd){SI=Math.max(6,Math.min(SL,SI+ +ds.sd));return render(1)}
+  if(ds.hg){HOP.has(ds.hg)?HOP.delete(ds.hg):HOP.add(ds.hg);return hList()}if(ds.fech)return openFech(ds.fech);if(ds.posto!=null)return openPosto(+ds.posto);
+  if(ds.rls){RLS=ds.rls;RLN=50;document.querySelectorAll('[data-rls]').forEach(x=>x.setAttribute('aria-pressed',x===b));return rlList()}if(ds.rm){RM=ds.rm;return render(1)}
+  if(ds.uf!=null){UF=ds.uf;document.querySelectorAll('[data-uf]').forEach(x=>x.setAttribute('aria-pressed',x===b));return uList()}
+  if(ds.sxv){SXV=ds.sxv;return ds.sk==='p'?pList():render(1)}
+  if(b.dataset.fm){FQ.m=b.dataset.fm;document.querySelectorAll('[data-fm]').forEach(x=>x.setAttribute('aria-pressed',x===b));return fList()}if(b.dataset.fg){const k=b.dataset.fg;if(!FOPEN.size&&FQ.m==='p'){FOPEN.add('_')}FOPEN.has(k)?FOPEN.delete(k):FOPEN.add(k);return fList()}
+  if(b.dataset.fc!=null){FQ.c=b.dataset.fc;return fList()}if(b.dataset.rt){RT=b.dataset.rt;return render(1)}if(b.dataset.at){AT2=b.dataset.at;return render(1)}
+  if(b.dataset.grp){const k=b.dataset.grp;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);return lList()}if(b.dataset.lm){LF.m=b.dataset.lm;document.querySelectorAll('[data-lm]').forEach(x=>x.setAttribute('aria-pressed',x===b));return lList()}if(b.dataset.mu){MU=b.dataset.mu;return lList()}if(b.dataset.pm){PQ.m=b.dataset.pm;document.querySelectorAll('[data-pm]').forEach(x=>x.setAttribute('aria-pressed',x===b));return pList()}if(b.dataset.pf!=null){PQ.f=b.dataset.pf;document.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-pressed',x===b));return pList()}
+  if(b.dataset.lote)return openLote(b.dataset.lote);
+  if(b.dataset.lf!=null&&!b.dataset.go){LF.f=b.dataset.lf;document.querySelectorAll('[data-lf]').forEach(x=>x.setAttribute('aria-pressed',x===b));return lList()}
+  if(b.dataset.rd){RD=b.dataset.rd;return render(1)}
+  if(b.dataset.go){if(b.dataset.lf!=null){LF.f=b.dataset.lf;LF.q=''}if(b.dataset.at2)AT2=b.dataset.at2;return go(b.dataset.go)}
+  const a=b.dataset.act;if(a==='perfil')return openPerfil();if(a==='filtro')return openFiltro();if(a==='share')return openShare();if(a==='flimpa'){delete FIL[cur];return render(1)}if(a==='print')return print();
+  if(a==='metasalva'){document.querySelectorAll('[data-meta]').forEach(i=>{const v=num(i.value);if(isFinite(v))META[i.dataset.meta]=v});try{localStorage.setItem(MK,JSON.stringify(META))}catch(e){}return toast('Metas salvas')}
+  if(a==='metareset'){META={...META0};try{localStorage.removeItem(MK)}catch(e){}render(1);return toast('Metas voltaram aos valores iniciais')}if(a==='mais'){RLN+=50;return rlList()}if(a==='mxall'){const ks=[...new Set((MXG==='a'?F:fSel()).map(x=>x.nuc))];if(ks.every(k=>MXO.has(k)))MXO.clear();else ks.forEach(k=>MXO.add(k));return render(1)}
+  if(a==='mpall'){const ks=[...new Set([...fSel(),...A].map(x=>x.nuc))];if(ks.every(k=>MPO.has(k)))MPO.clear();else ks.forEach(k=>MPO.add(k));return render(1)}
+  if(a==='rnall'){if(RNO.size)RNO.clear();else Object.keys(grp(fSel(),x=>x.nuc)).forEach(k=>RNO.add(k));return render(1)}
+  if(a==='hopall'){if(HOP.size)HOP.clear();else Object.keys(grp(fechSel(MY),x=>x.nuc)).forEach(k=>HOP.add(k));return hList()}
+  if(a==='mclall'){const ks=[...new Set(A.map(x=>x.nuc))];if(ks.every(k=>MCL.has(k)))MCL.clear();else ks.forEach(k=>MCL.add(k));return lList()}if(a==='pend')return toast(PVM());if(a==='pdfunif'){const incs=[...new Set(U0.map(x=>x.inc))].sort(),anos=[...new Set(U0.map(x=>x.aloj.slice(0,4)))].sort(),rods=[...new Set(U0.map(x=>x.rod))].sort((a,b)=>a-b);
+    return sheet('Relatório por incubatório',`<div class="bd"><label class="fld">Incubatório<select class="in">${incs.map(i=>`<option>${esc(i)}</option>`).join('')}</select></label><label class="fld">Ano de alojamento<select class="in">${anos.reverse().map(y=>`<option>${y}</option>`).join('')}</select></label><div class="fld">Rodadas<div class="chips" style="max-height:none">${rods.map(r=>`<button type="button" data-ch aria-pressed="true">${r}ª</button>`).join('')}</div></div><p class="prev" style="margin:0">O PDF traz a uniformidade de cada lote do incubatório, a média ponderada e os lotes abaixo da meta, pronto para enviar.</p><button class="btn" data-pdfok>Gerar PDF</button></div>`,sh=>{sh.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));sh.querySelector('[data-pdfok]').onclick=()=>{closeSheet();toast(PVM())}})}if(a==='novoreg')return openReg();if(a==='perm')return openPerm(b.dataset.em);
+  if(a==='tg')return b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(a==='pdfsolar')return toast(PVM());if(a==='xls'||a==='impprod'||a==='prev')return toast(PVM());if(a==='breve')return toast(b.dataset.nm+': entra na próxima etapa da prévia');if(a==='sair'){if(REAL)return window.__sair();try{sessionStorage.removeItem('qz-pv-in')}catch(e){}return showLogin()}if(a==='classic'){location.href='./index.html';return}});
+document.addEventListener('input',e=>{if(e.target.id==='qh'){HQ=e.target.value;hList()}if(e.target.id==='qrl'){RLQ=e.target.value;RLN=50;rlList()}if(e.target.id==='qu'){UQ=e.target.value;uList()}if(e.target.id==='q'){LF.q=e.target.value;lList()}if(e.target.id==='qf'){FQ.q=e.target.value;const p=e.target.selectionStart;fList();const n=$('qf');n.focus();n.setSelectionRange(p,p)}if(e.target.id==='qx'){PQQ=e.target.value;xList()}if(e.target.id==='qp'){PQ.q=e.target.value;pList()}if(e.target.id==='qr'){RQ=e.target.value;$('rkb').innerHTML=rkRows(RK)}});
+render();if(!REAL)initLogin();applyVis();
+}
+
+</script>
+<script>
+/* ===== Zootécnico — versão nova (teste): login, permissões e dados reais ===== */
+(function(){
+const firebaseConfig={apiKey:"AIzaSyDElIuKeO72Lif1FpofZzHOnehU0-qfU7o",authDomain:"qualittipainel-713b5.firebaseapp.com",projectId:"qualittipainel-713b5",storageBucket:"qualittipainel-713b5.firebasestorage.app",messagingSenderId:"250136310940",appId:"1:250136310940:web:03753fdeb3a486e2bda959"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();window.auth=auth;window.db=db;
+const ADMIN_EMAIL='avicultura05@qualitti.com.br';
+const $=id=>document.getElementById(id);
+const MAPV={mortalidade:'lotes',peso:'pesos',condenas:'condenas',resultado:'resultado',uniformidade:'unif',quadro:'func',energiasolar:'solar',registros:'reg',produtos:'prod',admin:'admin'};
+/* ---------- telas ---------- */
+const carregando=t=>{$('carga').hidden=!t;if(t)$('carga_t').textContent=t};
+function telaLogin(){carregando(false);$('login').hidden=false;$('espera').hidden=true}
+function telaEspera(st){carregando(false);$('login').hidden=true;$('espera').hidden=false;
+  const T={pendente:['Aguardando aprovação','Seu cadastro está esperando a liberação do administrador. Assim que ele aprovar, é só entrar de novo.'],
+    confirmar_email:['Confirme seu e-mail','Enviamos um link para o seu e-mail. Abra, confirme e depois toque em "Já confirmei".'],
+    reprovado:['Acesso não liberado','O administrador não aprovou o acesso desta conta. Se for engano, fale com ele.']}[st]||['Aguarde',''];
+  $('esp_t').textContent=T[0];$('esp_m').textContent=T[1];$('esp_conf').hidden=st!=='confirmar_email';$('esp_reenv').hidden=st!=='confirmar_email'}
+const errAuth=e=>{const c=(e&&e.code)||'';return c.includes('wrong-password')||c.includes('invalid-credential')||c.includes('user-not-found')?'E-mail ou senha incorretos.':c.includes('too-many')?'Muitas tentativas. Espere um pouco e tente de novo.':c.includes('email-already')?'Este e-mail já tem conta. Use "Entrar".':c.includes('network')?'Sem conexão com a internet.':'Não foi possível: '+(e.message||c)};
+function initLogin(){const E=$('lg_e'),P=$('lg_p'),er=$('lg_err'),ok=$('lg_ok');const msg=(t,g)=>{er.hidden=!!g||!t;ok.hidden=!g;(g?ok:er).textContent=t};
+  const val=()=>{const e=E.value.trim().toLowerCase(),p=P.value;if(!/^\S+@\S+\.\S+$/.test(e)){msg('Digite um e-mail válido.');return null}if(p.length<6){msg('A senha precisa ter pelo menos 6 caracteres.');return null}return{e,p}};
+  $('lgf').onsubmit=async ev=>{ev.preventDefault();const c=val();if(!c)return;msg('');$('lg_in').disabled=true;try{await auth.signInWithEmailAndPassword(c.e,c.p)}catch(x){msg(errAuth(x))}$('lg_in').disabled=false};
+  $('lg_up').onclick=async()=>{const c=val();if(!c)return;msg('');try{const d=await db.collection('emails_autorizados').doc(c.e).get();if(!d.exists)return msg('Este e-mail não está autorizado. Fale com o administrador do painel.');
+    await auth.createUserWithEmailAndPassword(c.e,c.p);await db.collection('acessos').doc(auth.currentUser.uid).set({email:c.e,aprovado:false,criadoEm:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});try{await auth.currentUser.sendEmailVerification()}catch(x){}}catch(x){msg(errAuth(x))}};
+  $('lg_fg').onclick=async()=>{const e=E.value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return msg('Digite seu e-mail acima primeiro.');try{await auth.sendPasswordResetEmail(e);msg('Enviamos um link para redefinir a senha.',1)}catch(x){msg(errAuth(x))}};
+  $('esp_sair').onclick=()=>auth.signOut();$('esp_conf').onclick=()=>auth.currentUser&&auth.currentUser.reload().then(()=>estado(auth.currentUser));
+  $('esp_reenv').onclick=async()=>{try{await auth.currentUser.sendEmailVerification();$('esp_m').textContent='E-mail reenviado. Confira a caixa de entrada e o spam.'}catch(x){$('esp_m').textContent='Aguarde um pouco antes de reenviar.'}}}
+window.__sair=()=>auth.signOut().then(()=>location.reload());
+/* ---------- checagem de acesso (mesmas regras do painel atual) ---------- */
+async function checar(user){const em=(user.email||'').toLowerCase();if(em===ADMIN_EMAIL)return{status:'ok',admin:true};
+  await user.reload();const de=await db.collection('emails_autorizados').doc(em).get();const pula=de.exists&&de.data().pularConfirmacaoEmail===true;
+  if(!auth.currentUser.emailVerified&&!pula)return{status:'confirmar_email'};
+  const d=await db.collection('acessos').doc(user.uid).get();if(d.exists&&d.data().reprovado===true)return{status:'reprovado'};
+  if(d.exists&&d.data().aprovado===true)return{status:de.exists?'ok':'reprovado'};if(d.exists&&d.data().hasOwnProperty('aprovado'))return{status:'pendente'};if(d.exists)return{status:'ok'};
+  await db.collection('acessos').doc(user.uid).set({email:user.email,aprovado:false,criadoEm:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});return{status:'pendente'}}
+async function permissoes(user,admin){if(admin)return{todos:true,perm:{metas:1,usuarios:1,produtos:1,energiaSolar:1,combustivel:1}};
+  try{const d=await db.collection('admins').doc((user.email||'').toLowerCase()).get();if(d.exists){const p=d.data().permissoes||{};return{todos:!(p.modulosPermitidos&&p.modulosPermitidos.length),mods:p.modulosPermitidos||[],perm:p}}}catch(e){}
+  return{todos:true,perm:{}}}
+let iniciado=false;
+async function estado(user){if(!user){telaLogin();return}
+  carregando('Conferindo acesso…');let r;try{r=await checar(user)}catch(e){r={status:'erro'}}
+  if(r.status!=='ok'){if(r.status==='erro'){carregando(false);$('login').hidden=false;$('lg_err').hidden=false;$('lg_err').textContent='Não foi possível conferir o acesso. Verifique a internet.';return}return telaEspera(r.status)}
+  $('login').hidden=true;$('espera').hidden=true;if(iniciado)return;iniciado=true;
+  try{db.collection('acessos').doc(user.uid).set({email:user.email,ultimoAcesso:firebase.firestore.FieldValue.serverTimestamp(),totalLogins:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{})}catch(e){}
+  const pm=await permissoes(user,r.admin);carregando('Carregando dados…');
+  let D;try{D=await montar(user,pm,r.admin)}catch(e){console.error(e);carregando('Não consegui carregar os dados: '+e.message);return}
+  window.__D=D;carregando(false);const s=document.createElement('script');s.textContent=$('appcode').textContent;document.body.appendChild(s)}
+/* ---------- dados ---------- */
+const J=f=>fetch('./data/'+f+'?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const nuc=s=>{s=String(s||'').trim().toUpperCase().replace(/^N[ÚU]CLEO\s+/,'');return s.toLowerCase().split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ').replace('Paraiso','Paraíso')};
+const av=s=>{const m=String(s).match(/(\d+)/);return m?+m[1]:null};
+const q=(v,p)=>{v=v.slice().sort((a,b)=>a-b);if(!v.length)return null;const k=(v.length-1)*p,f=Math.floor(k),c=Math.min(f+1,v.length-1);return v[f]+(v[c]-v[f])*(k-f)};
+const med=v=>q(v,.5);const addD=(iso,n)=>{const d=new Date(iso+'T12:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+async function montar(user,pm,admin){
+  const[md,ab,rl,cl,ca,uf,fa,ua]=await Promise.all(['mortalidade_data.json','mort_diaria_abertos.json','resultado_lotes.json','condenas_lotes.json','calos_pe.json','uniformidade.json','funcionarios_ativos.json','ultima_atualizacao.json'].map(J));
+  if(!md||!ab||!rl)throw new Error('arquivos de dados não encontrados na pasta data');
+  /* referência histórica */
+  const porLote={};md.forEach(r=>(porLote[r['Lote']]=porLote[r['Lote']]||[]).push(r));
+  const curvas=[],pesos={};Object.values(porLote).forEach(rs=>{if(rs[0]['Situação']!=='Fechado')return;const al=rs[0]['Alojadas']||0;if(!al)return;rs.sort((a,b)=>a['Idade']-b['Idade']);let acc=0;const cur={};
+    rs.forEach(r=>{const i=Math.round(r['Idade']);if(i<0)return;acc+=r['Total Baixa']||0;if(i<=42)cur[i]=acc/al;if(r['Peso']>0&&[7,14,21,28,35,42].includes(i))(pesos[i]=pesos[i]||[]).push(r['Peso'])});if(cur[35]!=null)curvas.push(cur)});
+  const ref={p25:[],p50:[],p75:[]};for(let i=0;i<=42;i++){const v=curvas.map(c=>c[i]).filter(x=>x!=null);[['p25',.25],['p50',.5],['p75',.75]].forEach(([k,p])=>ref[k].push(v.length?+q(v,p).toFixed(5):null))}
+  const refPeso={};Object.entries(pesos).forEach(([i,v])=>refPeso[i]=Math.round(med(v)));
+  /* abertos */
+  const info={},pesoAb={};md.forEach(r=>{if(r['Situação']!=='Aberto')return;const k=r['Núcleo']+'|'+r['Aviário'];info[k]=r;if(r['Peso']>0)(pesoAb[k]=pesoAb[k]||{})[Math.round(r['Idade'])]=r['Peso']});
+  const Uidx={};const unifL=(uf&&uf.lotes)||[];unifL.forEach(l=>{Uidx[nuc(l.nuc)+'|'+l.av+'|'+l.aloj]=l});
+  const abertos=[];ab.forEach(a=>{const k=a.nucleo+'|'+a.aviario,dias={};Object.entries(a.dias||{}).forEach(([x,v])=>dias[+x]=v);const ks=Object.keys(dias).map(Number);if(!ks.length)return;
+    const idade=Math.max(...ks),al=a.alojadas||0;let acc=0;const cum=[],diario=[],dc=[],dm=[];for(let i=0;i<=idade;i++){const t=(dias[i]||{}).total||0;acc+=t;cum.push(al?+(acc/al).toFixed(5):null);diario.push(al?+(t/al).toFixed(5):null);dc.push(t);dm.push((dias[i]||{}).morte||0)}
+    const inf=info[k]||{},ps=pesoAb[k]||{},pk=Object.keys(ps).map(Number),ip=pk.length?Math.max(...pk):null,r50=ref.p50[Math.min(idade,42)],r75=ref.p75[Math.min(idade,42)],m=cum[cum.length-1];
+    const st=m!=null&&r75!=null&&m>r75?'alto':(m!=null&&r50!=null&&m>r50?'atencao':'ok');const nu=nuc(a.nucleo),avv=av(a.aviario),u=Uidx[nu+'|'+avv+'|'+a.dataAloj];
+    const pz={};[7,14,21,28,35,42].forEach(i=>{if(ps[i])pz[i]=ps[i]});
+    abertos.push({nuc:nu,av:avv,lote:inf['Lote']||(nu+'.'+avv+'.'+a.dataAloj),rod:inf['Rodada'],sexo:a.sexo,aloj:a.dataAloj,idade,aves:al,mort:m,ref:r50,desvio:m!=null&&r50!=null?m-r50:null,cum,diario,dc,dm,
+      morte:Object.values(dias).reduce((s,v)=>s+(v.morte||0),0),elim:Object.values(dias).reduce((s,v)=>s+(v.elim||0),0),pesoIdade:ip,peso:ip!=null?ps[ip]:null,pesoRef:null,st,pesos:pz,cheg:u&&u.peso?+(+u.peso).toFixed(1):null,inc:u?u.inc:null})});
+  abertos.sort((a,b)=>(b.desvio??-9)-(a.desvio??-9));
+  /* fechados */
+  const fech=[],fpeso=[];rl.forEach(r=>{if(r.situacao!=='Fechado'||!r.fp||!r.dataAloj||!r.idadeAbate)return;const nu=nuc(r.nucleo),avv=av(r.aviario);
+    fech.push({nuc:nu,av:avv,lote:String(r.lote).split(' - ').pop(),ano:r.ano,rod:r.rodada,sexo:r.sexo,inc:r.incubatorio,lin:(r.linhagem||'').trim(),nut:(r.nutricao||'').trim(),tec:(r.tecnico||'').trim().split(/\s+/).map(w=>w[0]+w.slice(1).toLowerCase()).join(' '),abate:addD(r.dataAloj,Math.round(r.idadeAbate)),fp:r.fp,ca:r.ca,gmd:r.gmd,iep:r.iep,mort:r.mortElim,idade:r.idadeAbate,peso:r.pmAbate,cond:r.condenas,aves:r.abatidas||r.alojadas});
+    const p={};[7,14,21,28,35,42].forEach(i=>{if(r['pm'+i])p[i]=Math.round(r['pm'+i]*1000)});if(Object.keys(p).length)fpeso.push({nuc:nu,av:avv,ano:r.ano,sx:{Machos:'M','Fêmeas':'F'}[r.sexo]||'X',al:r.alojadas||0,cheg:r.pmAlojamento?Math.round(r.pmAlojamento*1000):null,p,inc:r.incubatorio,rod:r.rodada,lin:(r.linhagem||'').trim()})});
+  fech.sort((a,b)=>a.abate.localeCompare(b.abate));
+  /* condenas */
+  const cond=[],causas={};(cl||[]).forEach(c=>{if(!c.pesoTotal)return;cond.push({nuc:nuc(c.nucleo),av:c.aviario,abate:c.abate,ano:c.ano,rod:c.rodada,inc:c.incubatorio,peso:c.pesoTotal,pc:c.pesoCond,aves:c.avesAbat});const m=c.abate.slice(0,7);
+    Object.entries(c.tipos||{}).forEach(([t,v])=>{const k=t.split('/')[0].trim().toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());(causas[m]=causas[m]||{})[k]=(causas[m][k]||0)+(v[0]||0)})});
+  /* uniformidade */
+  const unif=[];unifL.forEach(l=>{if((l.amostra||0)>1000||(l.unif||0)>1||l.unif==null)return;const al=l.unif>=.99||(l.unifs!=null&&l.amostra&&(l.unifs||0)+(l.acima||0)+(l.abaixo||0)!==l.amostra);unif.push({nuc:nuc(l.nuc),av:l.av,inc:l.inc,aloj:l.aloj,rod:l.rod,aves:l.aves,u:l.unif,peso:l.peso,meta:l.metaU||.8,al})});
+  /* curva semanal dos fechados (empresa e núcleos) */
+  const fsem={},fcnt={};Object.values(porLote).forEach(rs=>{if(rs[0]['Situação']!=='Fechado')return;const al=rs[0]['Alojadas']||0,b={};rs.forEach(r=>{const i=Math.round(r['Idade']);if(i>=0&&i<=42)b[i]=(b[i]||0)+(r['Total Baixa']||0)});const kk=Object.keys(b).map(Number);if(!al||kk.length<30||Math.max(...kk)<35)return;
+    const y=String(rs[0]['Ano']),nu=nuc(rs[0]['Núcleo']);fcnt[y]=(fcnt[y]||0)+1;const t=((fsem[y]=fsem[y]||{})[nu]=fsem[y][nu]||[0,1,2,3,4,5].map(()=>[0,0]));let acc=0;for(let i=0;i<=42;i++){acc+=b[i]||0;if(i&&i%7===0){t[i/7-1][0]+=acc;t[i/7-1][1]+=al}}});
+  Object.keys(fsem).forEach(y=>{if((fcnt[y]||0)<30)delete fsem[y]});
+  /* baixas por dia (todos os abertos) */
+  const bd={};abertos.forEach(a=>a.dc.forEach((v,i)=>{const d=addD(a.aloj,i);bd[d]=(bd[d]||0)+v}));const hojeIso=new Date().toISOString().slice(0,10);
+  const bdk=Object.keys(bd).filter(d=>d<=hojeIso).sort();const ult=bdk.length?bdk[bdk.length-1]:hojeIso,baixasDia=[];for(let i=13;i>=0;i--){const d=addD(ult,-i);baixasDia.push([d,bd[d]||0])}
+  /* firestore (leitura) */
+  const get=async(f)=>{try{return await f()}catch(e){console.warn(e);return null}};
+  const[fs,necD,esM,regE,regP,regC,prod]=await Promise.all([get(()=>db.collection('funcionarios').get()),get(()=>db.collection('configuracoes').doc('necessidade_nucleos').get()),get(()=>db.collection('configuracoes').doc('energia_solar_meta').get()),
+    get(()=>db.collection('registros_energia').get()),get(()=>db.collection('registros_pintinhos').get()),get(()=>db.collection('registros_combustivel').get()),get(()=>db.collection('produtos_catalogo').doc('dados').get())]);
+  const postos=fs?fs.docs.map(d=>d.data()).filter(p=>p&&p.nucleo).map(p=>({nucleo:p.nucleo,aviarios:p.aviarios||'',granjeiro:p.granjeiro||'',ajudante:p.ajudante||'',granjeiroSaindo:!!p.granjeiroSaindo,ajudanteSaindo:!!p.ajudanteSaindo})):[];
+  let solarR=[];const nP=esM&&esM.exists?(esM.data().totalPedacos||0):0;if(nP){const ps=await Promise.all([...Array(nP)].map((_,i)=>get(()=>db.collection('energia_solar_dados').doc('pedaco_'+i).get())));solarR=ps.flatMap(d=>d&&d.exists?(d.data().registros||[]):[])}
+  const sDias=[...new Set(solarR.map(r=>r.dia).filter(Boolean))].sort(),sUlt=sDias.slice(-30),sMes=sDias.length?sDias[sDias.length-1].slice(0,7):'',US={};
+  solarR.forEach(r=>{if(!r.dia)return;const u=US[r.planta]=US[r.planta]||{u:r.planta,g:r.galpoes||'',d:{}};u.d[r.dia]=[r.producao,r.estimativa]});
+  const solar={dias:sUlt,mes:sMes,usinas:Object.values(US).map(u=>({u:u.u,g:u.g,p:sUlt.map(d=>(u.d[d]||[null])[0]),e:sUlt.map(d=>(u.d[d]||[null,null])[1]),
+    mp:Object.entries(u.d).filter(([k])=>k.startsWith(sMes)).reduce((s,[,v])=>s+(v[0]||0),0),me:Object.entries(u.d).filter(([k])=>k.startsWith(sMes)).reduce((s,[,v])=>s+(v[1]||0),0)})),
+    meses:[...new Set(sDias.map(d=>d.slice(0,7)))].map(m=>[m,solarR.filter(r=>r.dia&&r.dia.startsWith(m)).reduce((s,r)=>s+(r.producao||0),0),solarR.filter(r=>r.dia&&r.dia.startsWith(m)).reduce((s,r)=>s+(r.estimativa||0),0)])};
+  const dBR=s=>s?s.split('-').reverse().join('/').replace(/\/(\d{4})$/,(m,y)=>'/'+y.slice(2)):'';
+  const durTxt=(a,b)=>{if(!a||!b)return '';const[h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let m=(h2*60+m2)-(h1*60+m1);if(m<0)m+=1440;return m>=60?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):m+' min'};
+  const reg={e:(regE?regE.docs.map(d=>d.data()):[]).sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(r=>[r.nucleo||'','UC '+(r.unidadeConsumidora||'–'),dBR(r.data)+(r.horaInicio?' · '+r.horaInicio+' às '+(r.horaRetorno||'?'):''),durTxt(r.horaInicio,r.horaRetorno)||'–',r.consumoDiesel!=null?r.consumoDiesel+' L de diesel':'sem diesel',r.data||'']),
+    q:(regP?regP.docs.map(d=>d.data()):[]).sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(r=>[(r.nucleo||'')+' · Aviário '+(r.aviario||''),(r.quantidade||0).toLocaleString('pt-BR')+' pintinhos',dBR(r.data)+(r.tempGalpao!=null?' · galpão '+r.tempGalpao+' °C':''),r.nivelAmonia!=null?'Amônia '+r.nivelAmonia+' ppm':'–',((r.tempCloacal||0)+(r.plumagem||0)+(r.desidratacao||0)+(r.umbigo||0)+(r.hematoma||0))+' fora do padrão',r.data||'']),
+    c:(regC?regC.docs.map(d=>d.data()):[]).sort((a,b)=>(b.dataSolicitacao||'').localeCompare(a.dataSolicitacao||'')).map(r=>[r.nucleo||'',r.nomeSolicitante||'',dBR(r.dataSolicitacao),(r.quantidade||0)+' L',r.tipoCombustivel||'',r.dataSolicitacao||''])};
+  const prodL=prod&&prod.exists?(prod.data().itens||[]).map(p=>[String(p.codigo??''),p.nome||'',p.unidade||'',(p.controles||[]).join(', ')]):[];
+  /* administração (só quem pode) */
+  let adu=null,pend=null;if(admin||pm.perm.usuarios){const[ea,ac,ad]=await Promise.all([get(()=>db.collection('emails_autorizados').get()),get(()=>db.collection('acessos').get()),get(()=>db.collection('admins').get())]);
+    const acs=ac?ac.docs.map(d=>d.data()):[],adm={};(ad?ad.docs:[]).forEach(d=>adm[d.id]=d.data().permissoes||{});
+    adu=(ea?ea.docs.map(d=>d.id):[]).sort().map(em=>{const a=acs.find(x=>(x.email||'').toLowerCase()===em)||{},p=adm[em];return[em,em===ADMIN_EMAIL?'Administrador principal':p?'Permissões definidas':'Acesso padrão',p&&p.modulosPermitidos&&p.modulosPermitidos.length?p.modulosPermitidos.join(', '):'Todos os módulos',a.totalLogins||0]});
+    pend=acs.filter(a=>a.aprovado===false&&!a.reprovado).map(a=>a.email)}
+  const vis=pm.todos?null:pm.mods.map(m=>MAPV[m]).filter(Boolean);
+  return{real:true,email:user.email,uid:user.uid,admin:!!admin,perm:pm.perm,vis,atualizado:(ua&&ua.iso)||new Date().toISOString(),hoje:hojeIso,ref,refPeso,abertos,fech,cond,causas,calos:ca||[],unif,pessoas:(fa&&fa.pessoas)||[],funcAtivos:fa&&fa.total,
+    postos,nec:necD&&necD.exists?necD.data():{},solar,fsem,fpeso,baixasDia,std:window.__STD,reg,prod:prodL,adu,pend}}
+initLogin();auth.onAuthStateChanged(estado);
+})();
+
+</script></body></html>
